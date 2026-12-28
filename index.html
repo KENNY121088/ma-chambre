@@ -92,18 +92,25 @@ const scr=new T.Mesh(new T.PlaneGeometry(2.16,1.21),new T.MeshBasicMaterial({map
 // lit
 const B=new T.Group();S.add(B);const bx=W-1.43,bz=L-2.02;
 box(B,bx,0,bz,1.4,.04,2.0,M('#4a4038'));box(B,bx,.04,bz,1.4,.36,2.0,M('#d6c7ae'));box(B,bx-.003,.3,bz-.003,1.406,.008,2.006,M('#b09f83'),false);
-box(B,bx+.02,.4,bz+.02,1.36,.2,1.96,M('#f4f1ea'));{const k=document.createElement('canvas');k.width=k.height=512;const q=k.getContext('2d');q.fillStyle='#c9b8a6';q.fillRect(0,0,512,512);
-for(let j=0;j<8;j++)for(let i=0;i<8;i++){q.save();q.translate(i*64+(j%2?48:16),j*64+32);q.rotate((i+j)%2?.6:-.6);q.strokeStyle='#6f805a';q.lineWidth=3;q.beginPath();q.moveTo(0,14);q.lineTo(0,-12);q.stroke();q.fillStyle='#6f805a';for(const[x,y]of[[-6,4],[6,-3]]){q.beginPath();q.ellipse(x,y,7,3.5,x<0?.6:-.6,0,7);q.fill()}q.fillStyle='#a9573a';q.beginPath();q.arc(0,-15,5,0,7);q.fill();q.restore()}
-const tx=(u,v)=>{const t=new T.CanvasTexture(k);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(u,v);const m=M('#ffffff').clone();m.map=t;return m};
-const c=tx(1.5,.2),h=tx(1.5,1.6),f=tx(1.5,.2);const d=new T.Mesh(new T.BoxGeometry(1.46,.2,1.54),[c,c,h,h,f,f]);d.position.set(bx+.7,.55,bz+.74);d.castShadow=d.receiveShadow=true;B.add(d);
-box(B,bx-.035,.62,bz+1.37,1.47,.04,.15,M('#e6ddd2'));}
+box(B,bx+.02,.4,bz+.02,1.36,.2,1.96,M('#f4f1ea'));{const x0=bx-.03,W=1.46,z0=bz-.03,LL=1.4,top=.652,bas=.45;
+box(B,x0,bas,z0,W,top-bas,1.54,M('#dcd6cc'));
+const fil=M('#fffdf8');
+function cordon(pts,dedans,pos){let seg=[];const fin=()=>{if(seg.length>1){const c=new T.CurvePath();for(let i=1;i<seg.length;i++)c.add(new T.LineCurve3(seg[i-1],seg[i]));const m=new T.Mesh(new T.TubeGeometry(c,seg.length*2,.011,6),fil);m.castShadow=m.receiveShadow=true;B.add(m)}seg=[]};
+for(let i=1;i<pts.length;i++){const[u,v]=pts[i-1],[u2,v2]=pts[i],n=Math.max(1,Math.ceil(Math.hypot(u2-u,v2-v)/.02));for(let j=0;j<=n;j++){const a=u+(u2-u)*j/n,h=v+(v2-v)*j/n;if(dedans(a,h))seg.push(pos(a,h));else fin()}}fin()}
+const arche=(c,b,r,j)=>{const p=[[c-r,b],[c-r,b+j]];for(let i=1;i<16;i++){const t=Math.PI*(1-i/16);p.push([c+r*Math.cos(t),b+j+r*Math.sin(t)])}p.push([c+r,b+j],[c+r,b]);return p};
+const R=.18,J=.17;
+const dessus=(a,h)=>a>.012&&a<W-.012&&h>.012&&h<LL;
+for(let l=0;l<4;l++)for(let i=-1;i<6;i++){const c=.01+i*2*R+(l%2?R:0)+R,v=l*.35;for(const q of[arche(c,v,R-.004,J),[[c,v],[c,v+J+.04]]])cordon(q,dessus,(a,h)=>new T.Vector3(x0+a,top+.005,z0+h))}
+for(const[long,pos]of[[W,(a,h)=>new T.Vector3(x0+a,bas+h,z0-.004)],[LL,(a,h)=>new T.Vector3(x0-.004,bas+h,z0+a)],[LL,(a,h)=>new T.Vector3(x0+W+.004,bas+h,z0+a)]]){const d=(a,h)=>a>.012&&a<long-.012&&h>.008&&h<top-bas;
+ for(let i=0;i<5;i++){const c=R+i*2*R;for(const q of[arche(c,-.02,R-.012,.02),[[c,0],[c,.12]]])cordon(q,d,pos)}}
+box(B,bx-.035,.62,bz+1.37,1.47,.05,.15,M('#f3f0ea'));}
 function moelleux(w,h,d,col,debout){const geo=new T.BoxGeometry(w,h,d,24,24,24),p=geo.attributes.position;
  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const u=2*x/w,v=debout?2*y/h:2*z/d,k=Math.pow(Math.max(0,(1-u**4)*(1-v**4)),.45)*.93+.07;
   if(debout){z*=k;x*=1-.07*v*v*0+0;x*=1-.09*(1-v*v);y*=1-.09*(1-u*u)}else{y*=k;x*=1-.08*(1-v*v);z*=1-.1*(1-u*u)}p.setXYZ(i,x,y,z)}
  geo.computeVertexNormals();const o=new T.Mesh(geo,M(col));o.castShadow=true;B.add(o);return o}
 for(const x of[.1,.75]){const b=moelleux(.6,.4,.15,'#ffffff',true);b.position.set(bx+x+.275,.8,L-.28);b.rotation.x=.8;
  const c=moelleux(.46,.32,.15,x<.5?'#b5644c':'#7d9180',true);c.position.set(bx+x+.28,.77,L-.5);c.rotation.x=.28}
-box(B,bx-.038,.652,bz+.1,1.476,.018,.45,M('#c98763'));
+
 // dressing ouvert (40 cm) derriere un rideau
 const A=new T.Group();S.add(A);const pm=M('#8a9d8c'),wood=M('#d9c4a0'),metal=M('#c9a96a');
 for(const z of[0,.83,1.66,2.485])box(A,0,0,z,.4,2.1,.018,wood);
