@@ -26,11 +26,11 @@ button.on{background:#2f4a3c;color:#fff}
 #tot{font-size:17px;font-weight:700;margin-top:8px;text-align:right}
 #rep{overflow:auto;flex:1;min-height:60px;font-size:14px;white-space:pre-wrap;margin:6px 0}
 </style></head><body>
-<canvas id="c"></canvas><div id="n">Glissez pour tourner. Touchez le projecteur, le rideau, la fenêtre, la lampe ou la tête de lit. Dimensions en partie estimées.</div>
+<canvas id="c"></canvas><div id="n">Glissez pour tourner. Touchez le projecteur, le rideau, la fenêtre, la lampe, le tapis ou la tête de lit. Dimensions en partie estimées.</div>
 <div id="bar"><div class="r"><button data-v="0" class="on">Ensemble</button><button data-v="1">Dessus</button><button data-v="2">Lit</button><button data-v="3">Dressing</button><button data-v="4">Mur</button><button id="bp">💶 Prix</button></div>
 <div class="r"><button id="nb">🌙 Soir</button><button id="fb">▶ Film</button><button id="st" hidden>⏹ Stop</button><button id="vb">Ma vidéo</button><button id="ob">Réglages</button><button id="zm">−</button><button id="zp">+</button></div>
 <div class="r"><button onclick="window.open('https://claude.ai/new','_blank')">💬 Demander à Claude</button></div>
-<div id="pl" hidden><button id="cb">Rideau : blanc cassé</button><button id="mb">Cache radiateur : rosaces</button><button id="vo">Fermer les volets</button><button id="rb">Ouvrir le rideau</button><button id="tb">Tête de lit : coussins</button><button id="lb">Noms</button></div></div>
+<div id="pl" hidden><button id="cb">Rideau : blanc cassé</button><button id="mb">Cache radiateur : rosaces</button><button id="vo">Fermer les volets</button><button id="rb">Ouvrir le rideau</button><button id="tb">Tête de lit : coussins</button><button id="tp">Tapis : carrés écrus</button><button id="lb">Noms</button></div></div>
 <input id="vf" type="file" accept="video/*" hidden>
 <script src="three.min.js"></script>
 <script>
@@ -91,14 +91,17 @@ for(const[col,b,a]of[['#4b3566',420,70],['#22213f',490,55]]){g.fillStyle=col;g.b
 const scr=new T.Mesh(new T.PlaneGeometry(2.16,1.21),new T.MeshBasicMaterial({map:new T.CanvasTexture(c2)}));scr.position.set(2.22,1.875,.006);N.add(scr);scr.visible=false;scr.userData.a='film';
 // lit
 const B=new T.Group();S.add(B);const bx=W-1.43,bz=L-2.02;
-{const k=document.createElement('canvas');k.width=k.height=1024;const q=k.getContext('2d');let g=7;const h=()=>(g=(g*48271)%2147483647)/2147483647;
-const I='#c4bcab',B2='#bdb097',G='#a9a294';
+const toile=peindre=>{const k=document.createElement('canvas');k.width=k.height=1024;let g=7;peindre(k.getContext('2d'),()=>(g=(g*48271)%2147483647)/2147483647);return new T.CanvasTexture(k)};
+const tapisTex=[toile((q,h)=>{const I='#c4bcab',B2='#bdb097',G='#a9a294';
 for(const[a,b,c,d,col,boucle]of[[0,0,17,14,I],[17,0,57,14,B2,1],[57,0,74,14,B2,1],[74,0,100,24,I],[0,14,45,23,G],[45,14,100,23,G],[62,23,86,42,G],[86,23,100,60,'#b4ad9f'],[62,42,86,60,I],[74,14,100,24,I],[0,23,62,60,B2,1],[0,60,32,100,G],[32,60,62,86,I],[62,60,75,100,'#9f988b'],[32,86,62,100,G],[75,60,100,100,B2,1]]){
  const x=a*10.24,y=b*10.24,w=(c-a)*10.24,H2=(d-b)*10.24;q.fillStyle=col;q.fillRect(x,y,w,H2);
- for(let i=0;i<w*H2/(boucle?28:60);i++){q.fillStyle=h()<.5?'#ffffff22':'#5a4c3818';q.beginPath();q.arc(x+4+h()*(w-8),y+4+h()*(H2-8),boucle?2+h()*3:1+h()*1.5,0,7);q.fill()}
- q.strokeStyle='#6e62504d';q.lineWidth=boucle?7:4;q.strokeRect(x+2,y+2,w-4,H2-4)}
-const x0=.68,x1=W-.03,z0=.55,z1=bz+1.7,m=M('#ffffff').clone();m.map=new T.CanvasTexture(k);
-const t=new T.Mesh(new T.BoxGeometry(x1-x0,.014,z1-z0),m);t.position.set((x0+x1)/2,.009,(z0+z1)/2);t.receiveShadow=true;B.add(t);}
+ if(boucle){q.fillStyle='#6e62501a';for(let j=y+8;j<y+H2-6;j+=12)q.fillRect(x+6,j,w-12,4)}
+ q.strokeStyle='#6e625055';q.lineWidth=boucle?7:4;q.strokeRect(x+2,y+2,w-4,H2-4)}}),
+toile((q,h)=>{q.fillStyle='#b9ad9a';q.fillRect(0,0,1024,1024);const tons=['#cfc4b0','#cfc4b0','#c2b6a1','#d8cebb','#a89a86','#8d775f','#5f5044','#3f362f','#9a6f4c'];
+for(let i=0;i<90000;i++){q.fillStyle=tons[Math.floor(h()*tons.length)];q.beginPath();q.ellipse(h()*1024,h()*1024,2+h()*3,1.2+h()*1.6,(h()-.5)*.5,0,7);q.fill()}})];
+const tapG=.68,tapD=W-.03,tapN=.55,tapS=bz+1.7,solTapis=M('#ffffff').clone();solTapis.map=tapisTex[0];
+const carpette=new T.Mesh(new T.BoxGeometry(tapD-tapG,.014,tapS-tapN),solTapis);carpette.position.set((tapG+tapD)/2,.009,(tapN+tapS)/2);carpette.receiveShadow=true;carpette.userData.a='tapis';B.add(carpette);
+let tapis=0;const nomsTapis=['carrés écrus','chiné'];
 box(B,bx,0,bz,1.4,.04,2.0,M('#4a4038'));box(B,bx,.04,bz,1.4,.36,2.0,M('#d6c7ae'));box(B,bx-.003,.3,bz-.003,1.406,.008,2.006,M('#b09f83'),false);
 box(B,bx+.02,.4,bz+.02,1.36,.2,1.96,M('#f4f1ea'));{const x0=bx-.03,W=1.46,z0=bz-.03,LL=1.4,top=.652,bas=.45;
 box(B,x0,bas,z0,W,top-bas,1.54,M('#dcd6cc'));
@@ -273,7 +276,9 @@ const bois=M('#8a6642'),cuir=M('#6b4326');
  const o=new T.Mesh(new T.ExtrudeGeometry(f,{depth:.04,bevelThickness:.035,bevelSize:.025,bevelSegments:6,curveSegments:32}),M('#d9c3a5'));o.position.set(bx+.02+u,.6,L-.095);o.castShadow=true;g.add(o)})}
 let tete=0;const nomsTete=['coussins','boudins','arches'];
 function choisir(k){tete=k;tetes.forEach((g,i)=>g.visible=i==k);$('tb').textContent='Tête de lit : '+nomsTete[k];draw()}
-$('tb').onclick=()=>choisir((tete+1)%3);tetes.forEach((g,i)=>g.visible=i==0);
+$('tb').onclick=()=>choisir((tete+1)%3);
+function choisirTapis(k){tapis=k;solTapis.map=tapisTex[k];$('tp').textContent='Tapis : '+nomsTapis[k];draw()}
+$('tp').onclick=()=>choisirTapis((tapis+1)%2);tetes.forEach((g,i)=>g.visible=i==0);
 // comme dans un jeu : on touche les objets
 let video=null,vtex=null;const tex0=scr.material.map;
 const fixe=document.createElement('canvas');fixe.width=1024;fixe.height=574;fixe.getContext('2d').drawImage(c2,0,0);
@@ -323,7 +328,7 @@ const ray=new T.Raycaster();let dx0=0,dy0=0;
 function toucher(x,y){ray.setFromCamera({x:x/cv.clientWidth*2-1,y:1-y/cv.clientHeight*2},cam);
  for(const h of ray.intersectObjects(S.children,true)){let o=h.object,a=null,vu=true,rd=false;
   for(;o;o=o.parent){if(!o.visible)vu=false;a=a||o.userData.a;if(o==rid||o==rid2)rd=true}
-  if(!vu)continue;if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();else if(rd)rideau();return}}
+  if(!vu)continue;if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='tapis')choisirTapis((tapis+1)%2);else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();else if(rd)rideau();return}}
 cv.addEventListener('pointerdown',e=>{dx0=e.clientX;dy0=e.clientY});
 cv.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-dx0,e.clientY-dy0)<6)toucher(e.clientX,e.clientY)});
 $('ob').onclick=()=>{$('pl').hidden=!$('pl').hidden};
