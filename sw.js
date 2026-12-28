@@ -1,4 +1,4 @@
-const C='chambre-v11',F=['./','index.html','three.min.js','manifest.webmanifest','icone-192.png'];
+const C='chambre-v12',F=['./','index.html','three.min.js','manifest.webmanifest','icone-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 // le reseau d'abord pour avoir la derniere version, la copie si pas de connexion

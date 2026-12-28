@@ -91,10 +91,12 @@ for(const[col,b,a]of[['#4b3566',420,70],['#22213f',490,55]]){g.fillStyle=col;g.b
 const scr=new T.Mesh(new T.PlaneGeometry(2.16,1.21),new T.MeshBasicMaterial({map:new T.CanvasTexture(c2)}));scr.position.set(2.22,1.875,.006);N.add(scr);scr.visible=false;scr.userData.a='film';
 // lit
 const B=new T.Group();S.add(B);const bx=W-1.43,bz=L-2.02;
-{const k=document.createElement('canvas');k.width=k.height=1024;const q=k.getContext('2d');q.fillStyle='#b9ad9a';q.fillRect(0,0,1024,1024);
-let g=7;const h=()=>(g=(g*48271)%2147483647)/2147483647;
-const tons=['#cfc4b0','#cfc4b0','#c2b6a1','#d8cebb','#a89a86','#8d775f','#5f5044','#3f362f','#9a6f4c'];
-for(let i=0;i<90000;i++){q.fillStyle=tons[Math.floor(h()*tons.length)];q.beginPath();q.ellipse(h()*1024,h()*1024,2+h()*3,1.2+h()*1.6,(h()-.5)*.5,0,7);q.fill()}
+{const k=document.createElement('canvas');k.width=k.height=1024;const q=k.getContext('2d');let g=7;const h=()=>(g=(g*48271)%2147483647)/2147483647;
+const I='#c4bcab',B2='#bdb097',G='#a9a294';
+for(const[a,b,c,d,col,boucle]of[[0,0,17,14,I],[17,0,57,14,B2,1],[57,0,74,14,B2,1],[74,0,100,24,I],[0,14,45,23,G],[45,14,100,23,G],[62,23,86,42,G],[86,23,100,60,'#b4ad9f'],[62,42,86,60,I],[74,14,100,24,I],[0,23,62,60,B2,1],[0,60,32,100,G],[32,60,62,86,I],[62,60,75,100,'#9f988b'],[32,86,62,100,G],[75,60,100,100,B2,1]]){
+ const x=a*10.24,y=b*10.24,w=(c-a)*10.24,H2=(d-b)*10.24;q.fillStyle=col;q.fillRect(x,y,w,H2);
+ for(let i=0;i<w*H2/(boucle?28:60);i++){q.fillStyle=h()<.5?'#ffffff22':'#5a4c3818';q.beginPath();q.arc(x+4+h()*(w-8),y+4+h()*(H2-8),boucle?2+h()*3:1+h()*1.5,0,7);q.fill()}
+ q.strokeStyle='#6e62504d';q.lineWidth=boucle?7:4;q.strokeRect(x+2,y+2,w-4,H2-4)}
 const x0=.68,x1=W-.03,z0=.55,z1=bz+1.7,m=M('#ffffff').clone();m.map=new T.CanvasTexture(k);
 const t=new T.Mesh(new T.BoxGeometry(x1-x0,.014,z1-z0),m);t.position.set((x0+x1)/2,.009,(z0+z1)/2);t.receiveShadow=true;B.add(t);}
 box(B,bx,0,bz,1.4,.04,2.0,M('#4a4038'));box(B,bx,.04,bz,1.4,.36,2.0,M('#d6c7ae'));box(B,bx-.003,.3,bz-.003,1.406,.008,2.006,M('#b09f83'),false);
