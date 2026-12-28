@@ -19,7 +19,7 @@ button.on{background:#2f4a3c;color:#fff}
 .f{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:auto;max-height:72%;display:flex;flex-direction:column;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #0004;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
 .f[hidden]{display:none}.f h2{font-size:15px;margin:0;display:flex;justify-content:space-between;align-items:center}
 .f small{color:#666;font-size:11px;margin:4px 0}
-#liste{overflow:auto;flex:1;min-height:80px}.li{display:flex;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid #eee;font-size:13px}.li span{flex:1}
+#liste{overflow:auto;flex:1;min-height:80px}.li{display:flex;gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid #eee;font-size:13px}.li span{flex:1}.li span small{display:block;margin:1px 0;color:#555}
 .f input{font:16px system-ui;border:1px solid #ccc;border-radius:10px;padding:6px 8px;min-width:0}.li input{width:82px;text-align:right}
 .li button{box-shadow:none;background:#f0efec;padding:5px 9px}
 .aj{display:flex;gap:6px;margin-top:8px}.aj input:first-child{flex:1}.aj input.pp{width:82px}
@@ -356,14 +356,15 @@ addEventListener('resize',draw);set(0);
 <div class="f" id="fp" hidden><h2>Mes prix (TTC)<button id="xp">Fermer</button></h2><small id="ou">Chargement…</small><div id="liste"></div>
 <form class="aj" id="af"><input id="an" placeholder="Ajouter un article" maxlength="60"><input class="pp" id="ap" inputmode="decimal" placeholder="Prix €"><button>Ajouter</button></form><div id="tot"></div></div>
 <script>
-const depart=['Projecteur','Les 3 commodes','Lit coffre','Tête de lit (barre et coussins)','Oreillers et coussins','Linge de lit','Rideau du dressing et rail','Rideaux et voilage de la fenêtre','Cache radiateur','Étagères (dressing et niche)','Tablette en bois','Cadres','Miroir','Lampe murale','LED','Tapis','Plantes et roses','Bougies et vases','Peinture blanche du mur'];
+const depart=['Projecteur','Les 3 commodes','Lit coffre','Tête de lit (barre et coussins)','Oreillers et coussins','Linge de lit','Rideau du dressing et rail','Rideaux et voilage de la fenêtre','Cache radiateur','Étagères (dressing et niche)','Tablette en bois','Cadres','Miroir','Lampe murale','LED','Tapis','Plantes et roses','Bougies et vases','Peinture blanche du mur','Tringles et tiroirs du dressing'];
+const cm={d1:'3 × 70 large · 50 profond · 98 haut',d2:'140 × 200 (matelas à vérifier)',d3:'barre 150 · 3 coussins 45 × 45',d4:'2 oreillers 60 × 60 · 2 coussins 30 × 50',d5:'drap housse 140 × 200 · couette 220 × 240',d6:'rail 250 · 4 pans 140 × 250',d7:'rail 180 · 2 rideaux et 1 voilage 140 × 250',d8:'84 large × 100 haut',d9:'30 de profondeur. Dressing : 4 montants 210, 2 planches 250, 4 étagères 80. Niche : 2 côtés 250, 5 planches 84',d10:'336 long × 13 profond, posée à 126 du sol',d11:'3 de 40 × 50 · 1 de 50 × 70 · 1 de 21 × 30',d12:'rond, 60 cm de large',d14:'ruban de 5 m',d15:'toute la chambre : 300 × 340',d17:'10 à 20 de haut',d18:'2,5 L (2 couches)',d19:'4 tringles frontales de 25 · 3 tiroirs 78 large × 30 profond'};
 let mesP={},db=null;const local='prix-chambre';
 const euros=v=>v.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 function nombre(t){const v=parseFloat(String(t).replace(/[^0-9,.]/g,'').replace(',','.'));return isFinite(v)&&v>=0?Math.round(v*100)/100:null}
 function articles(){const m=new Map(depart.map((n,i)=>['d'+i,{n,p:null}]));for(const[id,a]of Object.entries(mesP))m.set(id,a);return[...m].filter(([,a])=>!a.del)}
 function total(){return articles().reduce((t,[,a])=>t+(typeof a.p=='number'?a.p:0),0)}
 function voir(){const l=$('liste');if(l.contains(document.activeElement)){$('tot').textContent='Total : '+euros(total());return}l.textContent='';
- for(const[id,a]of articles()){const d=document.createElement('div');d.className='li';const n=document.createElement('span');n.textContent=a.n;
+ for(const[id,a]of articles()){const d=document.createElement('div');d.className='li';const n=document.createElement('span');n.textContent=a.n;if(cm[id]){const s=document.createElement('small');s.textContent=cm[id]+(id=='d12'||/ (m|L)\b/.test(cm[id])?'':' cm');n.append(s)}
   const i=document.createElement('input');i.inputMode='decimal';i.placeholder='€';i.value=typeof a.p=='number'?String(a.p).replace('.',','):'';i.onchange=()=>ecrire(id,{n:a.n,p:nombre(i.value)});
   const x=document.createElement('button');x.textContent='✕';x.onclick=()=>{if(confirm('Retirer « '+a.n+' » de la liste ?'))ecrire(id,{n:a.n,p:null,del:true})};d.append(n,i,x);l.append(d)}
  $('tot').textContent='Total : '+euros(total())}
