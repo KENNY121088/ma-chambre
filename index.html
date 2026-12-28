@@ -34,7 +34,7 @@ button.on{background:#2f4a3c;color:#fff}
 <input id="vf" type="file" accept="video/*" hidden>
 <script src="three.min.js"></script>
 <script>
-const W=3.32,L=3.36,H=2.5,T=THREE;
+const W=3.29,L=3.36,H=2.5,T=THREE;
 const cv=document.getElementById('c'),R=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 const S=new T.Scene();S.background=new T.Color('#e9e7e2');
@@ -54,27 +54,28 @@ const walls=[0,1,2,3].map(()=>{const g=new T.Group();S.add(g);return g});
 const [N,E,So,We]=walls;
 plane(N,W,H,wall,W/2,H/2,0,0);plane(E,L,H,green,W,H/2,L/2,-Math.PI/2);plane(So,W,H,wall,W/2,H/2,L,Math.PI);plane(We,L,H,green,0,H/2,L/2,Math.PI/2);
 // porte
-box(N,.28,0,.001,.86,2.06,.012,M('#ffd9a0'),false);box(N,.3,.02,.005,.82,2.02,.02,white,false);
-for(const y of[.55,1.05,1.55])box(N,.3,y,.026,.82,.006,.002,grey,false);box(N,.36,1.1,.025,.09,.025,.04,dark,false);
+box(N,.37,0,.001,.82,2.06,.012,M('#ffd9a0'),false);box(N,.39,.02,.005,.78,2.02,.02,white,false);
+for(const y of[.55,1.05,1.55])box(N,.39,y,.026,.78,.006,.002,grey,false);box(N,.45,1.1,.025,.09,.025,.04,dark,false);
 // boiseries (126 cm)
 box(E,W-.025,1.22,0,.025,.04,L,panel,false);box(E,W-.02,0,0,.02,.09,L,panel,false);
 for(let z=0;z<=L;z+=L/6)box(E,W-.02,0,Math.min(z,L-.07),.02,1.24,.07,panel,false);
 // porte-fenetre + rideaux
-box(So,.72,0,L-.03,.98,2.18,.03,white,false);// vue dehors et volet roulant
+const F=new T.Group();F.scale.x=.87/.98;F.position.x=.88-.72*.87/.98;So.add(F);
+box(F,.72,0,L-.03,.98,2.18,.03,white,false);// vue dehors et volet roulant
 const cv3=document.createElement('canvas');cv3.width=256;cv3.height=640;{const k=cv3.getContext('2d'),f=k.createLinearGradient(0,0,0,640);f.addColorStop(0,'#7fb6ea');f.addColorStop(1,'#e8f4ff');k.fillStyle=f;k.fillRect(0,0,256,640);
  k.fillStyle='#fff';for(const[x,y,r]of[[60,110,26],[88,100,34],[118,114,24],[190,230,20],[214,224,28]]){k.beginPath();k.arc(x,y,r,0,7);k.fill()}
  k.fillStyle='#d8c3a8';k.fillRect(0,420,120,220);k.fillStyle='#c4a98d';k.fillRect(150,380,106,260);k.fillStyle='#8c5a44';k.fillRect(0,400,120,22);k.fillRect(150,358,106,24);
  k.fillStyle='#6d8296';for(const x of[18,70,168,214])for(const y of[450,520])k.fillRect(x,y,30,42);k.fillStyle='#5f8a55';for(const[x,y,r]of[[30,610,55],[110,600,48],[190,620,60],[250,590,40]]){k.beginPath();k.arc(x,y,r,0,7);k.fill()}}
-const vue=new T.Mesh(new T.PlaneGeometry(.78,1.93),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv3),side:T.DoubleSide}));vue.rotation.y=Math.PI;vue.position.set(1.21,1.105,L-.036);So.add(vue);vue.userData.a='volet';
-box(So,1.195,.14,L-.045,.03,1.93,.012,white,false);
-const volet=new T.Group();volet.position.y=2.07;So.add(volet);volet.userData.a='volet';
+const vue=new T.Mesh(new T.PlaneGeometry(.78,1.93),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv3),side:T.DoubleSide}));vue.rotation.y=Math.PI;vue.position.set(1.21,1.105,L-.036);F.add(vue);vue.userData.a='volet';
+box(F,1.195,.14,L-.045,.03,1.93,.012,white,false);
+const volet=new T.Group();volet.position.y=2.07;F.add(volet);volet.userData.a='volet';
 box(volet,.82,-1.93,L-.052,.78,1.93,.006,M('#aab4b6'),false);
 for(let y=.05;y<1.93;y+=.07)box(volet,.82,-y,L-.054,.78,.008,.002,M('#8d989a'),false);
 let ouvert=true;function volets(o){ouvert=o;volet.scale.y=o?.07:1;const b=document.getElementById('vo');if(b)b.textContent=o?'Fermer les volets':'Ouvrir les volets'}
 volets(true);
-box(So,.68,2.18,L-.16,1.06,.26,.16,white,false);
+box(F,.68,2.18,L-.16,1.06,.26,.16,white,false);
 const curM=M('#f5f2ec');
-box(So,.44,2.482,L-.27,1.5,.018,.09,white,false);
+box(F,.44,2.482,L-.27,1.5,.018,.09,white,false);
 // applique
 box(So,2.0,1.02,L-.09,.12,.14,.09,M('#ffe3ae'),false);
 // commodes
@@ -88,7 +89,7 @@ const c2=document.createElement('canvas');c2.width=1024;c2.height=574;const g=c2
 let gr=g.createLinearGradient(0,0,0,574);gr.addColorStop(0,'#27346b');gr.addColorStop(.6,'#e8825a');gr.addColorStop(1,'#ffd28a');g.fillStyle=gr;g.fillRect(0,0,1024,574);
 g.fillStyle='#ffe9b0';g.beginPath();g.arc(700,340,70,0,7);g.fill();
 for(const[col,b,a]of[['#4b3566',420,70],['#22213f',490,55]]){g.fillStyle=col;g.beginPath();g.moveTo(0,574);for(let x=0;x<=1024;x+=64)g.lineTo(x,b+Math.sin(x/130+b)*a);g.lineTo(1024,574);g.fill()}
-const scr=new T.Mesh(new T.PlaneGeometry(2.16,1.21),new T.MeshBasicMaterial({map:new T.CanvasTexture(c2)}));scr.position.set(2.22,1.875,.006);N.add(scr);scr.visible=false;scr.userData.a='film';
+const scr=new T.Mesh(new T.PlaneGeometry(2.16,1.21),new T.MeshBasicMaterial({map:new T.CanvasTexture(c2)}));scr.position.set(2.245,1.875,.006);scr.scale.set(.958,.958,1);N.add(scr);scr.visible=false;scr.userData.a='film';
 // lit
 const B=new T.Group();S.add(B);const bx=W-1.43,bz=L-2.02;
 const toile=peindre=>{const k=document.createElement('canvas');k.width=k.height=1024;let g=7;peindre(k.getContext('2d'),()=>(g=(g*48271)%2147483647)/2147483647);return new T.CanvasTexture(k)};
@@ -101,7 +102,7 @@ toile((q,h)=>{q.fillStyle='#b9ad9a';q.fillRect(0,0,1024,1024);const tons=['#cfc4
 for(let i=0;i<90000;i++){q.fillStyle=tons[Math.floor(h()*tons.length)];q.beginPath();q.ellipse(h()*1024,h()*1024,2+h()*3,1.2+h()*1.6,(h()-.5)*.5,0,7);q.fill()}})];
 const solTapis=M('#ffffff').clone();solTapis.map=tapisTex[0];tapisTex[1].wrapS=tapisTex[1].wrapT=T.RepeatWrapping;
 const carpette=new T.Mesh(new T.BoxGeometry(1,.014,1),solTapis);carpette.receiveShadow=true;carpette.userData.a='tapis';B.add(carpette);
-const taillesTapis=[[1.74,W,1.2,L],[1.2,W,.9,L],[.68,W-.03,.55,bz+1.7],[0,W,0,L]];let taille=2;
+const taillesTapis=[[bx-.15,W,bz-.15,L],[1.2,W,.9,L],[.68,W-.03,.55,bz+1.7],[0,W,0,L]];let taille=2;
 function poserTapis(){const[g,d,n,so]=taillesTapis[taille];carpette.scale.set(d-g,1,so-n);carpette.position.set((g+d)/2,.009,(n+so)/2);tapisTex[1].repeat.set((d-g)/2.6,(so-n)/2.5);return Math.round((d-g)*100)+' × '+Math.round((so-n)*100)+' cm'}
 poserTapis();
 let tapis=0;const nomsTapis=['carrés écrus','chiné'];
@@ -127,7 +128,7 @@ for(const x of[.1,.75]){const b=moelleux(.6,.4,.15,'#ffffff',true);b.position.se
  const c=moelleux(.46,.32,.15,x<.5?'#b5644c':'#7d9180',true);c.position.set(bx+x+.28,.77,L-.5);c.rotation.x=.28}
 
 // dressing ouvert (40 cm) derriere un rideau
-const A=new T.Group();S.add(A);const pm=M('#8a9d8c'),wood=M('#d9c4a0'),metal=M('#c9a96a');
+const A=new T.Group();S.add(A);A.scale.x=.825;const pm=M('#8a9d8c'),wood=M('#d9c4a0'),metal=M('#c9a96a');
 for(const z of[0,.83,1.66,2.485])box(A,0,0,z,.4,2.1,.018,wood);
 for(const y of[2.1,.12])box(A,0,y,0,.4,.025,2.5,wood);
 const cl=['#efe9df','#3b3f55','#b5644c','#d8c3a5','#222222','#7d9180','#e2b7a8','#ffffff'];
@@ -137,17 +138,18 @@ for(const y of[.5,.95,1.4,1.75]){box(A,0,y,1.68,.4,.022,.8,wood);box(A,.05,y+.02
 const rid=new T.Group();A.add(rid);
 function drape(p,len,h,col,amp){const g=new T.PlaneGeometry(len,h,200,1),q=g.attributes.position;for(let i=0;i<q.count;i++){const u=q.getX(i);q.setZ(i,Math.sin(u*38)*amp+Math.sin(u*17)*amp*.35)}g.computeVertexNormals();
  const o=new T.Mesh(g,new T.MeshLambertMaterial({color:col,side:T.DoubleSide}));o.castShadow=true;o.receiveShadow=true;p.add(o);return o}
-const d1=drape(rid,2.5,2.48,'#f5f2ec',.03);d1.rotation.y=Math.PI/2;d1.position.set(.5,1.26,1.25);
+const d1=drape(rid,2.5,2.48,'#f5f2ec',.03);d1.rotation.y=Math.PI/2;d1.position.set(.448,1.26,1.25);
 // rideaux de la fenetre, meme tissu que le dressing, avec un voilage
 curM.side=T.DoubleSide;curM.emissive.set('#282724');
 for(const[x,bord]of[[.66,-.23],[1.72,.23]]){const geo=new T.PlaneGeometry(.46,2.48,90,60),q=geo.attributes.position;
  for(let i=0;i<q.count;i++){const u=q.getX(i),y=q.getY(i),f=1;q.setX(i,bord+(u-bord)*f);q.setZ(i,(Math.sin(u*55)*.038+Math.sin(u*23)*.012)*(.6+.4*f))}
- geo.computeVertexNormals();const d=new T.Mesh(geo,curM);d.position.set(x,1.26,L-.245);d.castShadow=d.receiveShadow=true;So.add(d);}
-const voile=drape(So,1.4,2.48,'#d98663',.007);voile.position.set(1.19,1.26,L-.186);voile.material.transparent=true;voile.material.opacity=.5;voile.material.depthWrite=false;voile.material.emissive.set('#4a281c');voile.castShadow=false;voile.userData.a='volet';
-const rid2=new T.Group();A.add(rid2);rid2.visible=false;for(const z of[.14,2.36]){const d=drape(rid2,.28,2.48,'#f5f2ec',.06);d.rotation.y=Math.PI/2;d.position.set(.5,1.26,z)}
-box(A,.47,2.482,0,.06,.018,2.5,white,false);
+ geo.computeVertexNormals();const d=new T.Mesh(geo,curM);d.position.set(x,1.26,L-.245);d.castShadow=d.receiveShadow=true;F.add(d);}
+const voile=drape(F,1.4,2.48,'#d98663',.007);voile.position.set(1.19,1.26,L-.186);voile.material.transparent=true;voile.material.opacity=.5;voile.material.depthWrite=false;voile.material.emissive.set('#4a281c');voile.castShadow=false;voile.userData.a='volet';
+const rid2=new T.Group();A.add(rid2);rid2.visible=false;for(const z of[.14,2.36]){const d=drape(rid2,.28,2.48,'#f5f2ec',.06);d.rotation.y=Math.PI/2;d.position.set(.448,1.26,z)}
+box(A,.425,2.482,0,.06,.018,2.5,white,false);
 // radiateur, cache-radiateur et etageres
-const C=new T.Group();S.add(C);box(C,.03,.15,2.62,.09,.75,.66,M('#dfe3e6'));
+const C=new T.Group();S.add(C);box(C,.03,.15,L-.755,.09,.75,.455,M('#dfe3e6'));box(C,.05,.2,L-.86,.05,.06,.105,M('#b9bcc4'));
+const Cb=new T.Group();Cb.scale.z=.58/.86;Cb.position.z=2.48-2.5*.58/.86;C.add(Cb);
 function motif(k){const c=document.createElement('canvas');c.width=840;c.height=940;const g=c.getContext('2d');
  g.strokeStyle='#f7f4ee';g.lineCap='round';
  if(k==0){g.lineWidth=13;const u=140;for(let x=0;x<=840;x+=u)for(let y=50;y<=940;y+=u){g.beginPath();g.arc(x,y,u/2,0,7);g.stroke();g.beginPath();g.arc(x+u/2,y+u/2,u/2,0,7);g.stroke()}}
@@ -157,19 +159,19 @@ function motif(k){const c=document.createElement('canvas');c.width=840;c.height=
  g.lineWidth=90;g.strokeRect(0,0,840,940);const t=new T.CanvasTexture(c);t.anisotropy=8;return t}
 const motifs=[motif(0),motif(1),motif(2)];
 const cache=new T.Mesh(new T.PlaneGeometry(.84,.94),new T.MeshLambertMaterial({map:motifs[0],alphaTest:.4,side:T.DoubleSide,emissive:'#3a3a38'}));
-cache.position.set(.352,.53,2.93);cache.rotation.y=Math.PI/2;cache.castShadow=false;C.add(cache);
-box(C,0,0,3.335,.35,2.5,.025,pm);box(C,0,0,2.5,.35,2.48,.012,pm);box(C,0,1.03,2.5,.36,.03,.86,white);
-for(const y of[1.45,1.81,2.17])box(C,0,y,2.5,.35,.025,.84,white);
-box(C,0,2.48,2.5,.35,.02,.86,pm);
+cache.position.set(.352,.53,L-.58);cache.scale.x=.58/.86;cache.rotation.y=Math.PI/2;cache.castShadow=false;C.add(cache);
+box(Cb,0,0,3.335,.35,2.5,.025,pm);box(Cb,0,0,2.5,.35,2.48,.012,pm);box(Cb,0,1.03,2.5,.36,.03,.86,white);
+for(const y of[1.45,1.81,2.17])box(Cb,0,y,2.5,.35,.025,.84,white);
+box(Cb,0,2.48,2.5,.35,.02,.86,pm);
 function bag(p,x,y,z,w,h,c){const m=M(c);box(p,x,y,z,.12,h,w,m);box(p,x-.005,y+h*.68,z-.005,.132,h*.32,w+.01,m);
  const t=new T.Mesh(new T.TorusGeometry(w*.28,.009,8,24,Math.PI),m);t.rotation.y=Math.PI/2;t.position.set(x+.06,y+h,z+w/2);t.castShadow=true;p.add(t);box(p,x+.127,y+h*.68,z+w/2-.02,.008,.035,.04,metal,false)}
-bag(C,.14,1.06,2.6,.3,.22,'#a8673f');bag(C,.14,1.06,3.0,.24,.18,'#1f1f22');
-bag(C,.14,1.475,2.56,.26,.19,'#e7ddcc');bag(C,.14,1.475,2.95,.3,.22,'#7a2f36');
-bag(C,.14,1.835,2.62,.32,.2,'#c98f7f');bag(C,.14,1.835,3.06,.2,.15,'#d9c4a0');
-bag(C,.14,2.195,2.6,.24,.11,'#3b3f55');
+bag(Cb,.14,1.06,2.6,.3,.22,'#a8673f');bag(Cb,.14,1.06,3.0,.24,.18,'#1f1f22');
+bag(Cb,.14,1.475,2.56,.26,.19,'#e7ddcc');bag(Cb,.14,1.475,2.95,.3,.22,'#7a2f36');
+bag(Cb,.14,1.835,2.62,.32,.2,'#c98f7f');bag(Cb,.14,1.835,3.06,.2,.15,'#d9c4a0');
+bag(Cb,.14,2.195,2.6,.24,.11,'#3b3f55');
 function plant(p,x,y,z,k){const pot=new T.Mesh(new T.CylinderGeometry(.075*k,.055*k,.13*k,20),M('#c98763'));pot.position.set(x,y+.065*k,z);pot.castShadow=true;p.add(pot);
  for(let i=0;i<34;i++){const l=new T.Mesh(new T.SphereGeometry(.05*k,8,6),M(i%3?'#4f7a4a':'#6b9560'));l.scale.set(.6,1.5,.3);const a=i*2.4,rr=(.02+(i%5)*.022)*k;l.position.set(x+Math.cos(a)*rr,y+(.17+(i%7)*.033)*k,z+Math.sin(a)*rr);l.rotation.set(Math.sin(a)*.7,a,Math.cos(a)*.7);l.castShadow=true;p.add(l)}}
-plant(C,.18,2.195,3.08,.7);
+plant(Cb,.18,2.195,3.08,.7);
 // deco murs
 function art(w,h,bg,fg,kind){const c=document.createElement('canvas');c.width=200;c.height=Math.round(200*h/w);const g=c.getContext('2d'),H2=c.height;g.fillStyle=bg;g.fillRect(0,0,200,H2);g.fillStyle=fg;g.strokeStyle=fg;g.lineWidth=5;
  if(kind==0){g.beginPath();g.arc(100,H2*.55,55,Math.PI,0);g.fill();g.fillRect(45,H2*.62,110,6);g.fillRect(65,H2*.7,70,6)}
@@ -280,13 +282,13 @@ let tete=0;const nomsTete=['coussins','boudins','arches'];
 function choisir(k){tete=k;tetes.forEach((g,i)=>g.visible=i==k);$('tb').textContent='Tête de lit : '+nomsTete[k];draw()}
 $('tb').onclick=()=>choisir((tete+1)%3);
 function tapisSuivant(){if(tapis==0){if(taille>0)taille--;else tapis=1}else{if(taille<3)taille++;else tapis=0}solTapis.map=tapisTex[tapis];$('tp').textContent='Tapis : '+nomsTapis[tapis]+', '+poserTapis();draw()}
-$('tp').onclick=tapisSuivant;tetes.forEach((g,i)=>g.visible=i==0);
+$('tp').onclick=tapisSuivant;$('tp').textContent='Tapis : '+nomsTapis[0]+', '+poserTapis();tetes.forEach((g,i)=>g.visible=i==0);
 // comme dans un jeu : on touche les objets
 let video=null,vtex=null;const tex0=scr.material.map;
 const fixe=document.createElement('canvas');fixe.width=1024;fixe.height=574;fixe.getContext('2d').drawImage(c2,0,0);
 let film=false,t0=0,dernier=0,soirAuto=false;
 // faisceau qui sort de l'appareil et lumiere qu'il renvoie dans la piece
-const faisceau=(()=>{const a=[[cx-.16,1.108,.2],[cx+.16,1.108,.2],[cx+.16,1.108,.28],[cx-.16,1.108,.28]],b=[[1.14,1.27,.012],[3.3,1.27,.012],[3.3,2.48,.012],[1.14,2.48,.012]];
+const faisceau=(()=>{const a=[[cx-.16,1.108,.2],[cx+.16,1.108,.2],[cx+.16,1.108,.28],[cx-.16,1.108,.28]],b=[[1.21,1.295,.012],[3.28,1.295,.012],[3.28,2.455,.012],[1.21,2.455,.012]];
  const v=[],c=[],fort=[.75,.85,1],faible=[.14,.17,.24],tri=(p,k)=>{v.push(...p);c.push(...k)};
  for(let i=0;i<4;i++){const j=(i+1)%4;tri(a[i],fort);tri(a[j],fort);tri(b[j],faible);tri(a[i],fort);tri(b[j],faible);tri(b[i],faible)}
  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(v,3));geo.setAttribute('color',new T.Float32BufferAttribute(c,3));
@@ -316,9 +318,9 @@ const poussiere=new T.Points(ggeo,new T.PointsMaterial({color:'#dfe8ff',size:.00
 poussiere.raycast=()=>{};poussiere.frustumCulled=false;faisceau.add(poussiere);
 function eclat(t){const k=.82+.1*Math.sin(t*23)*Math.sin(t*7.3)+.08*Math.sin(t*57)*Math.sin(t*3.1);
  faisceau.material.opacity=.05+.1*(k-.82);lueur.intensity=.9*k;
- scr.material.color.setScalar(Math.min(1,.12+k));scr.position.set(2.22+Math.sin(t*31)*.0015,1.875+Math.sin(t*43)*.0015,.006);
+ scr.material.color.setScalar(Math.min(1,.12+k));scr.position.set(2.245+Math.sin(t*31)*.0015,1.875+Math.sin(t*43)*.0015,.006);
  grains.forEach(([u0,sx,sy,f],i)=>{const u=(u0+t*.025*(1+(i%3)*.4))%1,dx=sx+Math.sin(t*.7+f)*.06,dy=sy+Math.cos(t*.9+f)*.08;
-  gpos[i*3]=(cx+dx*.16)*(1-u)+(2.22+dx*1.08)*u;gpos[i*3+1]=1.108*(1-u)+(1.875+dy*.605)*u;gpos[i*3+2]=(.24+dy*.04)*(1-u)+.012*u});
+  gpos[i*3]=(cx+dx*.16)*(1-u)+(2.245+dx*1.035)*u;gpos[i*3+1]=1.108*(1-u)+(1.875+dy*.58)*u;gpos[i*3+2]=(.24+dy*.04)*(1-u)+.012*u});
  ggeo.attributes.position.needsUpdate=true}
 let pause=false,tp=0,anim=0;
 function boucle(ms){if(!film||pause)return;if(ms-dernier>40){dernier=ms;if(!video)scene((ms-t0)/1000);eclat((ms-t0)/1000);R.render(S,cam)}anim=requestAnimationFrame(boucle)}
@@ -341,7 +343,7 @@ function coffre(mode,f){try{const o=indexedDB.open('chambre',1);o.onupgradeneede
  o.onsuccess=()=>{try{f(o.result.transaction('v',mode).objectStore('v'))}catch(e){}}}catch(e){}}
 function charger(blob,lancer){if(film)jouer();if(video)URL.revokeObjectURL(video.src);
  const v=document.createElement('video');v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
- v.onloadedmetadata=()=>{const k=v.videoWidth/v.videoHeight/(2.16/1.21);scr.scale.set(Math.min(1,k),Math.min(1,1/k),1);vtex=new T.VideoTexture(v);video=v;if(lancer)jouer()};v.src=URL.createObjectURL(blob);v.load()}
+ v.onloadedmetadata=()=>{const k=v.videoWidth/v.videoHeight/(2.16/1.21);scr.scale.set(.958*Math.min(1,k),.958*Math.min(1,1/k),1);vtex=new T.VideoTexture(v);video=v;if(lancer)jouer()};v.src=URL.createObjectURL(blob);v.load()}
 $('vb').onclick=()=>{set(2);$('vf').click()};
 $('vf').onchange=e=>{const f=e.target.files[0];if(!f)return;coffre('readwrite',m=>m.put(f,'film'));charger(f,true);e.target.value=''};
 function suspendre(){pause=!pause;cancelAnimationFrame(anim);$('fb').textContent=pause?'▶ Reprendre':'⏸ Pause';
