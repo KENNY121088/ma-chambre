@@ -135,9 +135,8 @@ const d1=drape(rid,2.5,2.48,'#f5f2ec',.03);d1.rotation.y=Math.PI/2;d1.position.s
 // rideaux de la fenetre, meme tissu que le dressing, avec un voilage
 curM.side=T.DoubleSide;curM.emissive.set('#282724');
 for(const[x,bord]of[[.66,-.23],[1.72,.23]]){const geo=new T.PlaneGeometry(.46,2.48,90,60),q=geo.attributes.position;
- for(let i=0;i<q.count;i++){const u=q.getX(i),y=q.getY(i),f=1-.55*Math.exp(-(((y+.25)/.38)**2));q.setX(i,bord+(u-bord)*f);q.setZ(i,(Math.sin(u*55)*.038+Math.sin(u*23)*.012)*(.6+.4*f))}
- geo.computeVertexNormals();const d=new T.Mesh(geo,curM);d.position.set(x,1.26,L-.245);d.castShadow=d.receiveShadow=true;So.add(d);
- const centre=x+bord-Math.sign(bord)*.105;box(So,centre-.115,.98,L-.29,.23,.06,.11,M('#c98763'))}
+ for(let i=0;i<q.count;i++){const u=q.getX(i),y=q.getY(i),f=1;q.setX(i,bord+(u-bord)*f);q.setZ(i,(Math.sin(u*55)*.038+Math.sin(u*23)*.012)*(.6+.4*f))}
+ geo.computeVertexNormals();const d=new T.Mesh(geo,curM);d.position.set(x,1.26,L-.245);d.castShadow=d.receiveShadow=true;So.add(d);}
 const voile=drape(So,1.4,2.48,'#d98663',.007);voile.position.set(1.19,1.26,L-.186);voile.material.transparent=true;voile.material.opacity=.5;voile.material.depthWrite=false;voile.material.emissive.set('#4a281c');voile.castShadow=false;voile.userData.a='volet';
 const rid2=new T.Group();A.add(rid2);rid2.visible=false;for(const z of[.14,2.36]){const d=drape(rid2,.28,2.48,'#f5f2ec',.06);d.rotation.y=Math.PI/2;d.position.set(.5,1.26,z)}
 box(A,.47,2.482,0,.06,.018,2.5,white,false);
