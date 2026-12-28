@@ -188,14 +188,10 @@ for(let i=0;i<14;i++){const a=i*.45,l=new T.Mesh(new T.SphereGeometry(.035,8,6),
 function lamp(p,x,y,z){const sh=new T.Mesh(new T.CylinderGeometry(.05,.085,.13,20),new T.MeshBasicMaterial({color:'#ffe6b8'}));sh.position.set(x,y,z);p.add(sh);sh.userData.a='soir';box(p,x,y-.02,z-.01,W-x,.015,.02,metal,false)}
 lamp(E,W-.11,1.05,L-.22);
 frame(N,.2,.28,art(.2,.28,'#efe6d6','#4d5e50',1),.14,1.7,.004,0);
-// bougie LED a cote des roses
-{const x=X0+.38,v=new T.Mesh(new T.CylinderGeometry(.038,.038,.14,24),new T.MeshLambertMaterial({color:'#f3e6d0',emissive:'#3a2a12'}));v.position.set(x,1.05,.3);v.castShadow=true;D.add(v);
- const f=new T.Mesh(new T.SphereGeometry(.016,12,10),new T.MeshBasicMaterial({color:'#ffb347'}));f.scale.set(.8,1.8,.8);f.position.set(x,1.148,.3);D.add(f)}
-// petit vase de roses, plus bas que l'image
-{const x=X0+.2,v=new T.Mesh(new T.CylinderGeometry(.032,.024,.08,16),M('#e9e1d2'));v.position.set(x,1.02,.3);v.castShadow=true;D.add(v);
- for(const[dx,y,dz,c]of[[-.022,1.085,0,'#b23a48'],[.022,1.09,.008,'#d9707a'],[0,1.11,-.012,'#c4525e']]){const r=new T.Mesh(new T.SphereGeometry(.022,14,10),M(c));r.position.set(x+dx,y,.3+dz);r.castShadow=true;D.add(r)}
- // feuillage vert autour des roses
- for(let i=0;i<16;i++){const a=i*2.4,r=.028+(i%3)*.012,f=new T.Mesh(new T.SphereGeometry(.024,10,8),M(i%2?'#4f7a4a':'#6b9560'));f.scale.set(1.35,.3,.7);f.position.set(x+Math.cos(a)*r,1.063+(i%5)*.011,.3+Math.sin(a)*r);f.rotation.set(0,-a,.25+(i%4)*.18);f.castShadow=true;D.add(f)}}
+// deux vases sobres a gauche, dans les memes tons que ceux de droite
+{const vase=(x,pts,c)=>{const v=new T.Mesh(new T.LatheGeometry(pts.map(([r,y])=>new T.Vector2(r,y)),32),new T.MeshLambertMaterial({color:c,side:T.DoubleSide}));v.position.set(x,.98,.3);v.castShadow=true;D.add(v)};
+ vase(X0+.2,[[0,0],[.035,0],[.062,.03],[.07,.07],[.058,.11],[.028,.135],[.022,.165],[.027,.175]],'#e9e1d2');
+ vase(X0+.37,[[0,0],[.045,0],[.058,.02],[.06,.075],[.05,.095],[.036,.1]],'#c98763')}
 for(const[dx,h]of[[1.78,.2],[1.9,.14]]){const v=new T.Mesh(new T.CylinderGeometry(.04,.05,h,20),M(h>.17?'#e9e1d2':'#c98763'));v.position.set(X0+dx,.98+h/2,.22);v.castShadow=true;D.add(v)}
 const lum=new T.Mesh(new T.SphereGeometry(.2,32,16),new T.MeshBasicMaterial({color:'#fff1d0'}));lum.scale.y=.45;lum.position.set(W/2,H-.09,L/2);ceil.add(new T.Object3D());S.add(lum);lum.userData.a='soir';
 // etagere deco et cadres sur le long mur vert
