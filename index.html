@@ -149,7 +149,7 @@ const rid2=new T.Group();A.add(rid2);rid2.visible=false;for(const z of[.14,2.36]
 box(A,.425,2.482,0,.06,.018,2.5,white,false);
 // radiateur, cache-radiateur et etageres
 const C=new T.Group();S.add(C);box(C,.03,.15,L-.755,.09,.75,.455,M('#dfe3e6'));box(C,.05,.2,L-.86,.05,.06,.105,M('#b9bcc4'));
-const Cb=new T.Group();Cb.scale.z=.58/.86;Cb.position.z=2.48-2.5*.58/.86;C.add(Cb);
+const Cb=new T.Group();C.add(Cb);
 function motif(k){const c=document.createElement('canvas');c.width=840;c.height=940;const g=c.getContext('2d');
  g.strokeStyle='#f7f4ee';g.lineCap='round';
  if(k==0){g.lineWidth=13;const u=140;for(let x=0;x<=840;x+=u)for(let y=50;y<=940;y+=u){g.beginPath();g.arc(x,y,u/2,0,7);g.stroke();g.beginPath();g.arc(x+u/2,y+u/2,u/2,0,7);g.stroke()}}
@@ -159,7 +159,7 @@ function motif(k){const c=document.createElement('canvas');c.width=840;c.height=
  g.lineWidth=90;g.strokeRect(0,0,840,940);const t=new T.CanvasTexture(c);t.anisotropy=8;return t}
 const motifs=[motif(0),motif(1),motif(2)];
 const cache=new T.Mesh(new T.PlaneGeometry(.84,.94),new T.MeshLambertMaterial({map:motifs[0],alphaTest:.4,side:T.DoubleSide,emissive:'#3a3a38'}));
-cache.position.set(.352,.53,L-.58);cache.scale.x=.58/.86;cache.rotation.y=Math.PI/2;cache.castShadow=false;C.add(cache);
+cache.position.set(.352,.53,L-.43);cache.rotation.y=Math.PI/2;cache.castShadow=false;C.add(cache);
 box(Cb,0,0,3.335,.35,2.5,.025,pm);box(Cb,0,0,2.5,.35,2.48,.012,pm);box(Cb,0,1.03,2.5,.36,.03,.86,white);
 for(const y of[1.45,1.81,2.17])box(Cb,0,y,2.5,.35,.025,.84,white);
 box(Cb,0,2.48,2.5,.35,.02,.86,pm);
