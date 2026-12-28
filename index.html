@@ -104,6 +104,7 @@ for(let l=0;l<4;l++)for(let i=-1;i<6;i++){const c=.01+i*2*R+(l%2?R:0)+R,v=l*.35;
 for(const[long,pos]of[[W,(a,h)=>new T.Vector3(x0+a,bas+h,z0-.004)],[LL,(a,h)=>new T.Vector3(x0-.004,bas+h,z0+a)],[LL,(a,h)=>new T.Vector3(x0+W+.004,bas+h,z0+a)]]){const d=(a,h)=>a>.012&&a<long-.012&&h>.008&&h<top-bas;
  for(let i=0;i<5;i++){const c=R+i*2*R;for(const q of[arche(c,-.02,R-.012,.02),[[c,0],[c,.12]]])cordon(q,d,pos)}}
 box(B,bx-.035,.62,bz+1.37,1.47,.05,.15,M('#f3f0ea'));}
+box(B,bx-.045,.667,bz+.1,1.49,.018,.45,M('#c98763'));for(const x of[bx-.047,bx+1.437])box(B,x,.45,bz+.1,.01,.23,.45,M('#c98763'));
 function moelleux(w,h,d,col,debout){const geo=new T.BoxGeometry(w,h,d,24,24,24),p=geo.attributes.position;
  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const u=2*x/w,v=debout?2*y/h:2*z/d,k=Math.pow(Math.max(0,(1-u**4)*(1-v**4)),.45)*.93+.07;
   if(debout){z*=k;x*=1-.07*v*v*0+0;x*=1-.09*(1-v*v);y*=1-.09*(1-u*u)}else{y*=k;x*=1-.08*(1-v*v);z*=1-.1*(1-u*u)}p.setXYZ(i,x,y,z)}
