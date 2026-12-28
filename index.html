@@ -188,6 +188,9 @@ for(let i=0;i<14;i++){const a=i*.45,l=new T.Mesh(new T.SphereGeometry(.035,8,6),
 function lamp(p,x,y,z){const sh=new T.Mesh(new T.CylinderGeometry(.05,.085,.13,20),new T.MeshBasicMaterial({color:'#ffe6b8'}));sh.position.set(x,y,z);p.add(sh);sh.userData.a='soir';box(p,x,y-.02,z-.01,W-x,.015,.02,metal,false)}
 lamp(E,W-.11,1.05,L-.22);
 frame(N,.2,.28,art(.2,.28,'#efe6d6','#4d5e50',1),.14,1.7,.004,0);
+// bougie LED a cote des roses
+{const x=X0+.38,v=new T.Mesh(new T.CylinderGeometry(.038,.038,.14,24),new T.MeshLambertMaterial({color:'#f3e6d0',emissive:'#3a2a12'}));v.position.set(x,1.05,.3);v.castShadow=true;D.add(v);
+ const f=new T.Mesh(new T.SphereGeometry(.016,12,10),new T.MeshBasicMaterial({color:'#ffb347'}));f.scale.set(.8,1.8,.8);f.position.set(x,1.148,.3);D.add(f)}
 // petit vase de roses, plus bas que l'image
 {const x=X0+.2,v=new T.Mesh(new T.CylinderGeometry(.032,.024,.08,16),M('#e9e1d2'));v.position.set(x,1.02,.3);v.castShadow=true;D.add(v);
  for(const[dx,y,dz,c]of[[-.022,1.085,0,'#b23a48'],[.022,1.09,.008,'#d9707a'],[0,1.11,-.012,'#c4525e']]){const r=new T.Mesh(new T.SphereGeometry(.022,14,10),M(c));r.position.set(x+dx,y,.3+dz);r.castShadow=true;D.add(r)}
