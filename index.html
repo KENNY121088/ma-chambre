@@ -91,14 +91,14 @@ for(const[col,b,a]of[['#4b3566',420,70],['#22213f',490,55]]){g.fillStyle=col;g.b
 const scr=new T.Mesh(new T.PlaneGeometry(2.16,1.21),new T.MeshBasicMaterial({map:new T.CanvasTexture(c2)}));scr.position.set(2.22,1.875,.006);N.add(scr);scr.visible=false;scr.userData.a='film';
 // lit
 const B=new T.Group();S.add(B);const bx=W-1.43,bz=L-2.02;
-{const k=document.createElement('canvas');k.width=k.height=1024;const q=k.getContext('2d');q.fillStyle='#e9ddc8';q.fillRect(0,0,1024,1024);
-for(let i=0;i<26000;i++){q.fillStyle=i%2?'#d9cbb2':'#f4ecdd';q.fillRect((i*389)%1024,(i*641+(i>>3))%1024,5,3)}
-const losange=(x,y,r,c,w)=>{q.strokeStyle=c;q.lineWidth=w;q.beginPath();q.moveTo(x,y-r);q.lineTo(x+r,y);q.lineTo(x,y+r);q.lineTo(x-r,y);q.closePath();q.stroke()};
-for(let j=0;j<5;j++)for(let i=0;i<5;i++){const x=152+i*180,y=152+j*180;losange(x,y,90,'#a9573a',14);losange(x,y,46,'#6f805a',10);losange(x,y,12,'#a9573a',12)}
-q.strokeStyle='#a9573a';q.lineWidth=22;q.strokeRect(30,30,964,964);q.strokeStyle='#6f805a';q.lineWidth=10;q.strokeRect(58,58,908,908);
+{const k=document.createElement('canvas');k.width=k.height=1024;const q=k.getContext('2d');q.fillStyle='#bfae92';q.fillRect(0,0,1024,1024);
+for(let i=0;i<26000;i++){q.fillStyle=i%2?'#b3a286':'#c9b99d';q.fillRect((i*389)%1024,(i*641+(i>>3))%1024,5,3)}
+for(let j=0;j<14;j++)for(let i=0;i<16;i++){if((i+j)%2){q.fillStyle='#62744f';q.fillRect(i*64,64+j*64,64,64)}}
+for(let i=0;i<9000;i++){q.fillStyle=i%2?'#ffffff18':'#4a3a2a1c';q.fillRect((i*389)%1024,(i*641+(i>>3))%1024,6,4)}
+q.strokeStyle='#bfae92';q.lineWidth=96;q.strokeRect(48,48,928,928);q.strokeStyle='#a9573a';q.lineWidth=14;q.strokeRect(70,70,884,884);
 const x0=.68,x1=W-.03,z0=.55,z1=bz+1.7,m=M('#ffffff').clone();m.map=new T.CanvasTexture(k);
 const t=new T.Mesh(new T.BoxGeometry(x1-x0,.014,z1-z0),m);t.position.set((x0+x1)/2,.009,(z0+z1)/2);t.receiveShadow=true;B.add(t);
-for(let x=x0+.02;x<x1;x+=.04){box(B,x,.004,z0-.07,.012,.006,.07,M('#e9ddc8'),false)}}
+for(let x=x0+.02;x<x1;x+=.04){box(B,x,.004,z0-.07,.012,.006,.07,M('#bfae92'),false)}}
 box(B,bx,0,bz,1.4,.04,2.0,M('#4a4038'));box(B,bx,.04,bz,1.4,.36,2.0,M('#d6c7ae'));box(B,bx-.003,.3,bz-.003,1.406,.008,2.006,M('#b09f83'),false);
 box(B,bx+.02,.4,bz+.02,1.36,.2,1.96,M('#f4f1ea'));{const x0=bx-.03,W=1.46,z0=bz-.03,LL=1.4,top=.652,bas=.45;
 box(B,x0,bas,z0,W,top-bas,1.54,M('#dcd6cc'));
