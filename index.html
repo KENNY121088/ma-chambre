@@ -27,7 +27,7 @@ button.on{background:#2f4a3c;color:#fff}
 #tot{font-size:17px;font-weight:700;margin-top:8px;text-align:right}
 #rep{overflow:auto;flex:1;min-height:60px;font-size:14px;white-space:pre-wrap;margin:6px 0}
 </style></head><body>
-<canvas id="c"></canvas><div id="info" hidden></div><div id="n">Glissez pour tourner. Touchez le rideau pour voir le dressing de près, ou le projecteur, la fenêtre, la lampe, le tapis ou la tête de lit. Dimensions en partie estimées.</div>
+<canvas id="c"></canvas><div id="info" hidden></div><div id="n">Glissez pour tourner. Touchez le rideau pour l’ouvrir, puis un point lumineux pour sortir une tringle. Vous pouvez aussi toucher le projecteur, la fenêtre, la lampe, le tapis ou la tête de lit. Dimensions en partie estimées.</div>
 <div id="bar"><div class="r"><button data-v="0" class="on">Ensemble</button><button data-v="1">Dessus</button><button data-v="2">Lit</button><button data-v="3">Dressing</button><button data-v="4">Mur</button><button id="bp">💶 Prix</button></div>
 <div class="r" id="dr" hidden><button data-c="-1">Tout</button><button data-c="0">Sacs</button><button data-c="1">Commode</button><button data-c="2">Penderie 1</button><button data-c="3">Penderie 2</button></div>
 <div class="r"><button id="nb">🌙 Soir</button><button id="fb">▶ Film</button><button id="st" hidden>⏹ Stop</button><button id="vb">Ma vidéo</button><button id="ob">Réglages</button><button id="zm">−</button><button id="zp">+</button></div>
@@ -173,7 +173,11 @@ function tringle(col,d,sous,nom,liste){const fixe=cols[col],z=zd(d),g=new T.Grou
  const t=new T.Mesh(new T.CylinderGeometry(.009,.009,.275,14),chrome);t.rotation.z=Math.PI/2;t.position.set(.1875,y,z);g.add(t);
  const b=new T.Mesh(new T.CylinderGeometry(.019,.019,.028,18),alu);b.rotation.z=Math.PI/2;b.position.set(.336,sous-.026,z);g.add(b);
  liste.slice(0,7).forEach(([s,c],i)=>{const v=vetement(s,c,.072+i*.037);v.position.y=y;v.position.z=z;g.add(v)});
- g.userData.tir={g,nom,z,y,h:liste.some(a=>a[0]=='robe')?1.45:.95,but:0};tirs.push(g.userData.tir);fixe.add(g)}
+ const o=new T.Sprite(new T.SpriteMaterial({map:halo,depthTest:false,transparent:true}));o.scale.set(.11,.11,1);o.position.set(.37,sous-.03,z);o.renderOrder=9;o.raycast=()=>{};o.visible=false;g.add(o);points.push(o);
+ g.userData.tir={o,g,nom,z,y,h:liste.some(a=>a[0]=='robe')?1.45:.95,but:0};tirs.push(g.userData.tir);fixe.add(g)}
+const halo=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),d=x.createRadialGradient(32,32,0,32,32,32);
+ for(const[k,col]of[[0,'#ffffff'],[.26,'#fff6c8'],[.38,'#ffc43d'],[.6,'rgba(255,190,50,.45)'],[1,'rgba(255,190,50,0)']])d.addColorStop(k,col);x.fillStyle=d;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
+const points=[];
 const huit=(sortes,c)=>c.map((col,i)=>[sortes[i%sortes.length],col]);
 tringle(2,1.761,2,'Chemises',huit(['chemise'],['#f4f1ea','#9db7d5','#2f3f63','#e8b9b0','#ffffff','#8a9d8c','#c9d6e3','#b5644c']));
 tringle(2,2.211,2,'Hauts',huit(['haut'],['#b5644c','#222222','#e2b7a8','#efe9df','#7d9180','#d9a066','#5d4b8c','#f4f1ea']));
@@ -270,11 +274,14 @@ function set(v){view=v;zm=1;cam.fov=v==1?22:40;
  if(v==1){az=0;el=1.5699;tg.set(W/2,0,L/2)}
  if(v==2){yaw=0;pit=-.1}
  if(v==3){az=Math.PI/2;el=.06;tg.set(.2,1.25,L/2);if(avant==null)avant=rp;rp=2;majRideau()}else if(avant!=null){rp=avant;avant=null;majRideau()}
- foc=null;for(const t of tirs)t.but=0;anime();$('dr').hidden=v!=3;info(v==3?'Touchez une tringle : elle coulisse. Glissez pour tourner.':'');
+ foc=null;for(const t of tirs)t.but=0;anime();$('dr').hidden=v!=3;info(v==3?'Touchez un point lumineux : la tringle sort.':'');vis=null;glisse=false;
  if(v==4){az=-2.25;el=.42;tg.set(W/2,1,L/2)}
  document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',+b.dataset.v==v));draw()}
 function place(d){cam.position.set(tg.x+d*Math.cos(el)*Math.sin(az),tg.y+d*Math.sin(el),tg.z+d*Math.cos(el)*Math.cos(az));cam.lookAt(tg);cam.updateMatrixWorld()}
-let base=8,fait='';
+let base=8,fait='',vis=null,glisse=false;
+// entre deux cadrages du dressing la camera avance en douceur au lieu de sauter
+function glisser(){if(!vis||!glisse){vis={p:cam.position.clone(),t:tg.clone()};return}vis.p.lerp(cam.position,.09);vis.t.lerp(tg,.09);
+ if(vis.p.distanceTo(cam.position)<.006){glisse=false;return}cam.position.copy(vis.p);cam.lookAt(vis.t);cam.updateMatrixWorld()}
 function cadrer(){const c=[];for(const x of view==3?[.45]:[0,W])for(const y of[0,H])for(const z of[0,L])c.push(new T.Vector3(x,y,z));
  const a0=az,e0=el;el=view==0?.55:view==1?1.5699:view==3?.06:.42;const d0=view==0?.85:view==1?0:view==3?Math.PI/2:-2.25;
  let best=0;for(let k=0;k<(view==0||view==4?24:1);k++){az=d0+k*Math.PI/12;let d=12;for(let i=0;i<5;i++){place(d);let m=0;for(const p of c){const q=p.clone().project(cam);m=Math.max(m,Math.abs(q.x),Math.abs(q.y))}d*=m/.97}best=Math.max(best,d)}
@@ -282,10 +289,10 @@ function cadrer(){const c=[];for(const x of view==3?[.45]:[0,W])for(const y of[0
 function draw(){const w=innerWidth,h=innerHeight-(bar.offsetHeight?bar.offsetHeight+12:0);R.setSize(w,h);cam.aspect=w/h;
  if(view==2){cam.fov=Math.max(30,Math.min(100,(cam.aspect<1?84:72)/zm));cam.position.set(2.5,1.25,2.95);
   cam.lookAt(2.5+Math.sin(yaw)*Math.cos(pit),1.25+Math.sin(pit),2.95-Math.cos(yaw)*Math.cos(pit));cam.updateProjectionMatrix();cam.updateMatrixWorld()}
- else if(view==3&&foc){cam.updateProjectionMatrix();const t=Math.tan(cam.fov*Math.PI/360);tg.set(.25,foc.y,foc.z);place((Math.max(foc.h/2/t,foc.w/2/(t*cam.aspect))*1.12+.3)/zm)}
- else{cam.updateProjectionMatrix();const cle=view+'/'+w+'x'+h;if(cle!=fait){fait=cle;base=cadrer()}place(base/zm)}
+ else if(view==3&&foc){cam.updateProjectionMatrix();const t=Math.tan(cam.fov*Math.PI/360);tg.set(.25,foc.y,foc.z);place((Math.max(foc.h/2/t,foc.w/2/(t*cam.aspect))*1.12+.3)/zm);glisser()}
+ else{cam.updateProjectionMatrix();const cle=view+'/'+w+'x'+h;if(cle!=fait){fait=cle;base=cadrer()}place(base/zm);if(view==3)glisser();else vis=null}
  const p=cam.position;N.visible=p.z>0;E.visible=p.x<W;So.visible=p.z<L;We.visible=p.x>0;ceil.visible=p.y<H;lum.visible=p.y<H;
- B.visible=view!=3;rid2.visible=rp==2&&view!=3;D.visible=view!=3;if(view==3)N.visible=So.visible=lum.visible=false;A.visible=C.visible=view!=4;
+ B.visible=view!=3;rid2.visible=rp==2&&view!=3;for(const o of points){o.visible=rp==2;o.scale.setScalar(view==3?.11:.19)}A.visible=C.visible=view!=4;
  R.render(S,cam);
  for(const t of tags){const q=t.p.clone().project(cam),x=t.d.textContent;
   const off=!names||film||q.z>1||view==2||view==4||(!So.visible&&x.startsWith('Fen'))||(view==3&&(x=='Lit coffre'||x=='336 cm'||x=='332 cm'||x.startsWith('Fen')));
@@ -294,13 +301,13 @@ const $=i=>document.getElementById(i);
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>set(+b.dataset.v));
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=+b.dataset.c;if(c<0)set(3);else viser(c)});
 function majRideau(){rid.visible=rp<2;rid2.visible=rp==2;d1.scale.x=rp==1?2.5/L:1;d1.position.z=rp==1?1.25:L/2;$('rb').textContent=['Rideau : voir les étagères','Ouvrir tout le rideau','Fermer le rideau'][rp]}
-function rideau(){rp=(rp+1)%3;majRideau();draw()}
+function rideau(){rp=(rp+1)%3;majRideau();for(const t of tirs)t.but=0;info(rp==2?'Touchez un point lumineux : la tringle sort.':'');anime();draw()}
 let foc=null,enCours=0,avant=null;
 function info(t){const e=$('info');e.textContent=t;e.hidden=!t;if(t)$('n').style.display='none'}
-function anime(){if(enCours)return;const pas=()=>{let bouge=false;for(const t of tirs){const d=t.but-t.g.position.x;if(Math.abs(d)>.002){t.g.position.x+=d*.16;bouge=true}else t.g.position.x=t.but}draw();enCours=bouge?requestAnimationFrame(pas):0};enCours=requestAnimationFrame(pas)}
+function anime(){if(enCours)return;const pas=()=>{let bouge=false;for(const t of tirs){const d=t.but-t.g.position.x;if(Math.abs(d)>.002){t.g.position.x+=d*.16;bouge=true}else t.g.position.x=t.but}draw();enCours=bouge||glisse?requestAnimationFrame(pas):0};enCours=requestAnimationFrame(pas)}
 const vues=[[.44,.95,1.25,2.5],[1.208,.66,1.25,2.5],[1.986,.96,1.25,2.5],[2.907,.96,1.25,2.5]];
-function viser(i){const[d,w,y,h]=vues[i];foc={z:L-d,w,y,h};az=Math.PI/2+(d<1.68?.25:-.25);el=.08;zm=1;for(const t of tirs)t.but=0;info(['Sacs, parfums et radiateur','Linge plié et commode','Chemises, hauts, jeans et pantalons','T-shirts, hauts, robes et manteaux'][i]);anime()}
-function tirer(k){const ouvre=!k.but;for(const t of tirs)t.but=0;if(ouvre){k.but=.27;const porte=k.z<L/2;foc={z:k.z,y:k.y-k.h/2+.17,w:.85,h:k.h};az=Math.PI/2+(porte?-.8:.8);el=.14;zm=1;info(k.nom+' : la tringle coulisse vers vous. Touchez encore pour la rentrer.')}else info(k.nom);anime()}
+function viser(i){glisse=true;const[d,w,y,h]=vues[i];foc={z:L-d,w,y,h};az=Math.PI/2+(d<1.68?.25:-.25);el=.08;zm=1;for(const t of tirs)t.but=0;info(['Sacs, parfums et radiateur','Linge plié et commode','Chemises, hauts, jeans et pantalons','T-shirts, hauts, robes et manteaux'][i]);anime()}
+function tirer(k){const ouvre=!k.but;for(const t of tirs)t.but=0;if(ouvre){k.but=.27;if(view==3){const porte=k.z<L/2;foc={z:k.z,y:k.y-k.h/2+.17,w:1.25,h:k.h+.45};az=Math.PI/2+(porte?-.7:.7);el=.14;zm=1;glisse=true}info(k.nom+' : touchez le point pour la rentrer.')}else info(k.nom+' : rentrée.');anime()}
 $('rb').onclick=rideau;let mo=0;const nm=['rosaces','cannage','éventails'];$('mb').onclick=()=>{mo=(mo+1)%3;cache.material.map=motifs[mo];$('mb').textContent='Cache radiateur : '+nm[mo];draw()};
 $('lb').onclick=()=>{names=!names;draw()};
 const teintes=['#f5f2ec','#e3d6c1','#c98763','#9cae9c','#b9b4ad'],noms=['blanc cassé','beige lin','terracotta','vert sauge','gris'];
@@ -317,7 +324,7 @@ cv.onpointerup=cv.onpointercancel=e=>{P.delete(e.pointerId);pd=0};
 cv.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];P.set(e.pointerId,n);
  if(P.size==2){const[a,b]=[...P.values()],q=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)zoom(q/pd);pd=q;return}
  if(view==2){yaw-=(n[0]-o[0])*.006;pit=Math.min(.7,Math.max(-.8,pit+(n[1]-o[1])*.004))}
- else{az-=(n[0]-o[0])*.008;el=Math.min(1.5699,Math.max(.05,el+(n[1]-o[1])*.006));if(view==3){az=Math.min(Math.PI/2+1.25,Math.max(Math.PI/2-1.25,az));el=Math.min(.9,el)}}draw()};
+ else{glisse=false;az-=(n[0]-o[0])*.008;el=Math.min(1.5699,Math.max(.05,el+(n[1]-o[1])*.006));if(view==3){az=Math.min(Math.PI/2+1.25,Math.max(Math.PI/2-1.25,az));el=Math.min(.9,el)}}draw()};
 cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015))};
 // tetes de lit
 const tetes=[0,1,2].map(()=>{const g=new T.Group();g.userData.a='tete';B.add(g);return g});
@@ -384,9 +391,10 @@ function jouer(){film=!film;pause=false;cancelAnimationFrame(anim);$('fb').textC
  else{lueur.intensity=0;if(video){video.pause();scr.material.map=tex0}g.drawImage(fixe,0,0);scr.material.map.needsUpdate=true;if(soirAuto&&night)$('nb').click();soirAuto=false}draw()}
 const ray=new T.Raycaster();let dx0=0,dy0=0;
 function toucher(x,y){ray.setFromCamera({x:x/cv.clientWidth*2-1,y:1-y/cv.clientHeight*2},cam);
+ if(rp==2&&view!=2&&view!=4){let k=null,m=28;for(const t of tirs){const q=t.o.getWorldPosition(new T.Vector3()).project(cam),d=Math.hypot((q.x+1)/2*cv.clientWidth-x,(1-q.y)/2*cv.clientHeight-y);if(d<m){m=d;k=t}}if(k){tirer(k);return}}
  for(const h of ray.intersectObjects(S.children,true)){let o=h.object,a=null,vu=true,rd=false;
   var tr=null,co=null;for(;o;o=o.parent){tr=tr||o.userData.tir;if(co==null&&o.userData.col!=null)co=o.userData.col;if(!o.visible)vu=false;a=a||o.userData.a;if(o==rid||o==rid2)rd=true}
-  if(!vu)continue;if(tr||co!=null){if(view!=3)set(3);else if(tr)tirer(tr);else viser(co)}else if(rd&&view!=3)set(3);else if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='tapis')tapisSuivant();else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();return}}
+  if(!vu)continue;if(tr||co!=null){}else if(rd)rideau();else if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='tapis')tapisSuivant();else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();return}}
 cv.addEventListener('pointerdown',e=>{dx0=e.clientX;dy0=e.clientY});
 cv.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-dx0,e.clientY-dy0)<6)toucher(e.clientX,e.clientY)});
 $('ob').onclick=()=>{$('pl').hidden=!$('pl').hidden};
