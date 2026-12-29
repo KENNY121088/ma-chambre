@@ -140,7 +140,7 @@ const tl=['#e9dfc4','#c9d6e3','#e8c9c1','#cfe0cc','#d9d2e6','#f0d2b0','#c8c8c8',
 // colonne commode + etageres
 for(const[i,y]of[1.4,1.68,1.96,2.24].entries()){planche(cols[1],.898,1.518,y);pile(cols[1],.925,y+.018,.26,tl[i*2]);pile(cols[1],1.23,y+.018,.26,tl[i*2+1])}
 box(cols[1],0,0,zd(1.508),.34,.8,.6,bl);
-for(let k=0;k<4;k++){box(cols[1],.34,.015+k*.196,zd(1.498),.018,.18,.58,M('#fbfaf7'));for(const d of[1.068,1.348]){const b=new T.Mesh(new T.SphereGeometry(.016,14,10),metal);b.position.set(.37,.105+k*.196,zd(d));cols[1].add(b)}}
+box(cols[1],.34,.015,zd(1.498),.018,.18,.58,M('#fbfaf7'));for(const d of[1.068,1.348]){const q=new T.Mesh(new T.SphereGeometry(.016,14,10),metal);q.position.set(.37,.105,zd(d));cols[1].add(q)}
 // penderies
 planche(cols[2],1.536,2.436,1);planche(cols[2],1.536,2.436,2);planche(cols[2],1.536,2.436,2.24);
 planche(cols[3],2.454,2.904,1);planche(cols[3],2.454,3.36,2);planche(cols[3],2.454,3.36,2.24);
@@ -179,6 +179,47 @@ const halo=(()=>{const c=document.createElement('canvas');c.width=c.height=64;co
  for(const[k,col]of[[0,'#ffffff'],[.26,'#fff6c8'],[.38,'#ffc43d'],[.6,'rgba(255,190,50,.45)'],[1,'rgba(255,190,50,0)']])d.addColorStop(k,col);x.fillStyle=d;x.fillRect(0,0,64,64);return new T.CanvasTexture(c)})();
 const points=[];
 const huit=(sortes,c)=>c.map((col,i)=>[sortes[i%sortes.length],col]);
+// 3 tiroirs de la commode qui s'ouvrent : maquillage, produits cheveux, fers
+{const zc=zd(1.208);
+ ['Fers à cheveux','Produits cheveux','Maquillage et soins'].forEach((nom,n)=>{const k=n+1,y=.015+k*.196,g=new T.Group(),fixe=cols[1],yb=y+.022;
+  box(fixe,.3401,y+.004,zc-.28,.001,.172,.56,M('#8d8a84'),false);
+  box(g,.34,y,zc-.29,.018,.18,.58,M('#fbfaf7'));
+  for(const d of[-.14,.14]){const q=new T.Mesh(new T.SphereGeometry(.016,14,10),metal);q.position.set(.37,y+.09,zc+d);g.add(q)}
+  box(g,.03,y+.012,zc-.275,.31,.01,.55,bl);box(g,.03,y+.022,zc-.275,.012,.1,.55,bl);for(const t of[-1,1])box(g,.03,y+.022,zc+t*.269-.006,.31,.1,.012,bl);
+  const add=(o,x,h,z)=>{o.position.set(x,yb+h,zc+z);o.castShadow=true;g.add(o);return o};
+  const pave=(x,z,w,h,d,c,dy=0)=>add(new T.Mesh(new T.BoxGeometry(w,h,d),M(c)),x+w/2,dy+h/2,z+d/2);
+  const debout=(x,z,r,h,c,dy=0)=>add(new T.Mesh(new T.CylinderGeometry(r,r,h,20),M(c)),x,dy+h/2,z);
+  // cylindre couche : long le long de x (profondeur du tiroir)
+  const couche=(x,z,r,l,c,dy=0,r2=r)=>{const o=add(new T.Mesh(new T.CylinderGeometry(r2,r,l,20),M(c)),x+l/2,dy+Math.max(r,r2),z);o.rotation.z=-Math.PI/2;return o};
+  const fil=(x,z,c)=>{for(let i=0;i<3;i++){const o=add(new T.Mesh(new T.TorusGeometry(.028-i*.004,.0035,8,30),M(c)),x,.006+i*.006,z);o.rotation.x=Math.PI/2}};
+  // trousse : boudin avec fermeture eclair
+  const trousse=(x,z,l,larg,c)=>{const r=larg/2,o=couche(x,z,r,l,c);o.scale.x=.75;o.position.y=yb+r*.75;for(const e of[x,x+l]){const b=add(new T.Mesh(new T.SphereGeometry(r,16,10),M(c)),e,r*.75,z);b.scale.set(.35,.75,1)}
+   pave(x+.01,z-.003,l-.02,.004,.006,'#d4af5a',r*1.5-.002);pave(x+l-.02,z-.006,.022,.006,.012,'#d4af5a',r*1.5)};
+  if(n==2){ // tout le reste du maquillage, soins, pieds, patchs, coton
+   trousse(.055,-.215,.2,.095,'#d99aa6');trousse(.055,-.11,.2,.095,'#2f2f34');
+   for(let i=0;i<3;i++)pave(.05,-.045,.12,.014,.085,['#26262a','#b98a8f','#e9d8c4'][i],i*.015);
+   for(let i=0;i<4;i++)couche(.19+0*i,-.035+i*.022,.009,.11,['#b0293f','#e58fa0','#8c3b4a','#d4af5a'][i]);
+   for(let i=0;i<7;i++)pave(.05+i*.012,.062,.006,.085,.075,['#cfe6dd','#f2d5dc','#d8d0ee'][i%3]); // patchs debout
+   pave(.16,.06,.15,.008,.08,'#f4f4f4');for(let i=0;i<2;i++)for(let j=0;j<4;j++)for(let q=0;q<5;q++)debout(.185+j*.034,.08+i*.038,.016,.006,q%2?'#ffffff':'#f1efea',.008+q*.0065); // disques de coton
+   // soins des pieds : lime, rape, creme
+   pave(.05,.17,.19,.008,.022,'#e59a7a');pave(.05,.2,.1,.022,.042,'#9aa7b0');pave(.15,.213,.08,.014,.016,'#3a3a40');couche(.07,.252,.014,.15,'#bfe0d8');couche(.22,.252,.01,.03,'#ffffff');
+   for(let i=0;i<3;i++)debout(.285,.175+i*.038,.017,.045,['#f2eee6','#e9c7b8','#c9d6e3'][i])}
+  if(n==1){ // produits capillaires
+   const c=['#3b2418','#e8c27a','#1f1f22','#c98763','#f2eee6','#5b7d5a','#7a2f36','#d9a066'];
+   for(let i=0;i<6;i++){const z=-.228+i*.062;couche(.05,z,.027,.19,c[i]);couche(.235,z,.027,.012,c[i],0,.012);couche(.247,z,.012,.035,i%2?'#1f1f22':'#d4af5a');pave(.09,z-.018,.09,.002,.036,'#f7f3ea',.0535)}
+   for(let i=0;i<3;i++){const x=.075+i*.095;debout(x,.175,.036,.05,c[[1,3,6][i]]);debout(x,.175,.038,.014,'#1f1f22',.05)}
+   for(let i=0;i<5;i++){debout(.06+i*.06,.238,.022,.085,c[(i+2)%8]);debout(.06+i*.06,.238,.008,.022,'#2e2e33',.085)}}
+  if(n==0){ // lisseurs, fer a boucler, peignes lisseurs, brosses soufflantes, peignes
+   for(const[z,col,pl]of[[-.235,'#1f1f22','#d4af5a'],[-.185,'#d9a0a8','#8f9096']]){pave(.05,z-.016,.25,.018,.014,col);pave(.05,z+.003,.25,.018,.014,col);pave(.06,z-.002,.13,.012,.005,pl,.003);couche(.035,z,.011,.02,'#2e2e33');fil(.075,z,'#111114')}
+   couche(.05,-.125,.022,.1,'#1f1f22');couche(.15,-.125,.017,.012,'#d4af5a');couche(.162,-.125,.016,.13,'#8a5a78',0,.012);pave(.18,-.112,.09,.004,.006,'#c7c9cf',.03);
+   for(const[z,col]of[[-.055,'#2e2e33'],[.035,'#b98a8f']]){couche(.045,z,.017,.11,col);couche(.155,z,.036,.135,'#d4af5a',0,.033);for(let i=0;i<9;i++)for(let j=0;j<12;j++){const t=j/12*Math.PI*2,o=add(new T.Mesh(new T.CylinderGeometry(.0016,.0016,.016,5),M('#2b2b2e')),.162+i*.015,.036+Math.sin(t)*.042,z+Math.cos(t)*.042);o.rotation.x=Math.PI/2-t}}
+   // peigne lisseur chauffant
+   couche(.045,.11,.015,.11,'#1f1f22');pave(.155,.09,.12,.022,.038,'#1f1f22');for(let i=0;i<14;i++)pave(.16+i*.008,.092,.003,.014,.033,'#d4af5a',.022);
+   // brosse plate
+   couche(.045,.17,.012,.1,'#6e4f3f');const p=debout(.22,.17,.045,.022,'#6e4f3f');p.scale.x=1.6;for(let i=0;i<8;i++)for(let j=0;j<5;j++)debout(.17+i*.014,.142+j*.014,.0022,.012,'#2b2b2e',.022);
+   for(const[z,col]of[[.23,'#2e2e33'],[.253,'#8a5a78']]){pave(.05,z-.007,.22,.008,.006,col);for(let i=0;i<30;i++)pave(.055+i*.007,z,.0025,.006,.012,col)}}
+  const o=new T.Sprite(new T.SpriteMaterial({map:halo,depthTest:false,transparent:true}));o.scale.set(.11,.11,1);o.position.set(.39,y+.09,zc+.21);o.renderOrder=9;o.raycast=()=>{};o.visible=false;g.add(o);points.push(o);
+  g.userData.tir={o,g,nom,z:zc,y:y+.05,h:.5,plateau:true,caisse:true,but:0};tirs.push(g.userData.tir);fixe.add(g)})}
 // tiroir a maquillage sous plaque de plexiglas, pose sur la commode (touchez le point : il sort)
 {const fixe=cols[1],g=new T.Group(),y=.8,zc=zd(1.208),or=M('#d4af5a');
  const verre=(c,o)=>new T.MeshLambertMaterial({color:c,transparent:true,opacity:o,depthWrite:false});
@@ -204,13 +245,13 @@ const huit=(sortes,c)=>c.map((col,i)=>[sortes[i%sortes.length],col]);
  for(let i=0;i<4;i++){const zz=zc-.245+i*.012;box(g,.05,yb+.002,zz,.2,.007,.007,M('#e3c2b0'),false);box(g,.25,yb+.001,zz-.001,.03,.009,.009,M('#c7c9cf'),false);box(g,.28,yb,zz-.002,.04,.012,.011,M('#6e4f3f'),false)}
  const o=new T.Sprite(new T.SpriteMaterial({map:halo,depthTest:false,transparent:true}));o.scale.set(.11,.11,1);o.position.set(.39,y+.035,zc-.2);o.renderOrder=9;o.raycast=()=>{};o.visible=false;g.add(o);points.push(o);
  g.userData.tir={o,g,nom:'Tiroir à maquillage',z:zc,y,h:.5,plateau:true,but:0};tirs.push(g.userData.tir);fixe.add(g)}
-// mini etageres a flacons vissees sur la planche de gauche
+// mini etageres a flacons (37 cm) vissees sur la planche de gauche
 {const zc=zd(1.208),bord=zc+.297;
- for(const[n,y]of[.97,1.12,1.27].entries()){box(cols[1],.03,y,bord-.09,.2,.012,.09,bl);box(cols[1],.03,y+.035,bord-.092,.2,.004,.004,metal,false);
-  for(const x of[.03,.226])box(cols[1],x,y+.012,bord-.092,.004,.027,.004,metal,false);
-  for(let i=0;i<4;i++){const h=[.075,.095,.06,.085][(i+n)%4],r=[.019,.016,.022][(i+n*2)%3],c=['#e9d8cf','#c98763','#f2eee6','#d9a8b8','#8fa9a0','#b0455a'][(i+n*3)%6];
-   const f=new T.Mesh(new T.CylinderGeometry(r,r,h,18),M(c));f.position.set(.055+i*.048,y+.012+h/2,bord-.048);f.castShadow=true;cols[1].add(f);
-   const t=new T.Mesh(new T.CylinderGeometry(r*.55,r*.55,.018,14),metal);t.position.set(.055+i*.048,y+.021+h,bord-.048);cols[1].add(t)}}}
+ for(const[n,y]of[.97,1.12,1.27].entries()){box(cols[1],.002,y,bord-.09,.366,.012,.09,bl);box(cols[1],.002,y+.035,bord-.092,.366,.004,.004,metal,false);
+  for(const x of[.002,.184,.364])box(cols[1],x,y+.012,bord-.092,.004,.027,.004,metal,false);
+  for(let i=0;i<8;i++){const h=[.075,.095,.06,.085][(i+n)%4],r=[.019,.016,.02][(i+n*2)%3],c=['#e9d8cf','#c98763','#f2eee6','#d9a8b8','#8fa9a0','#b0455a'][(i+n*5)%6];
+   const f=new T.Mesh(new T.CylinderGeometry(r,r,h,18),M(c));f.position.set(.028+i*.044,y+.012+h/2,bord-.048);f.castShadow=true;cols[1].add(f);
+   const t=new T.Mesh(new T.CylinderGeometry(r*.55,r*.55,.018,14),metal);t.position.set(.028+i*.044,y+.021+h,bord-.048);cols[1].add(t)}}}
 // miroir a LED 40 x 45 sur bras, visse au mur ; range a droite, il vient au centre
 {const fixe=cols[1],g=new T.Group(),zc=zd(1.208),z=zc-.075,y=1.135,noir=M('#26262a');
  box(fixe,0,y-.1,z-.06,.014,.2,.12,noir,false);
@@ -348,7 +389,7 @@ function info(t){const e=$('info');e.textContent=t;e.hidden=!t;if(t)$('n').style
 function anime(){if(enCours)return;const pas=()=>{let bouge=false;for(const t of tirs){const d=t.but-t.g.position.x;if(Math.abs(d)>.002){t.g.position.x+=d*.16;bouge=true}else t.g.position.x=t.but;if(t.dz)t.g.position.z=t.dz*t.g.position.x/.33}draw();enCours=bouge||glisse?requestAnimationFrame(pas):0};enCours=requestAnimationFrame(pas)}
 const vues=[[.44,.95,1.25,2.5],[1.208,.66,1.25,2.5],[1.986,.96,1.25,2.5],[2.907,.96,1.25,2.5]];
 function viser(i){glisse=true;const[d,w,y,h]=vues[i];foc={z:L-d,w,y,h};az=Math.PI/2+(d<1.68?.25:-.25);el=.08;zm=1;for(const t of tirs)t.but=0;info(['Sacs, parfums et radiateur','Linge plié et commode','Chemises, hauts, jeans et pantalons','T-shirts, hauts, robes et manteaux'][i]);anime()}
-function tirer(k){const ouvre=!k.but;for(const t of tirs)t.but=0;if(ouvre){k.but=k.miroir?.33:.27;if(view==3&&k.plateau){foc={z:k.z,y:k.y,w:.8,h:k.miroir?.9:.55};az=Math.PI/2+(k.miroir?.55:.25);el=k.miroir?.15:.72;zm=1;glisse=true}else if(view==3){const porte=k.z<L/2;foc={z:k.z,y:k.y-k.h/2+.17,w:1.25,h:k.h+.45};az=Math.PI/2+(porte?-.7:.7);el=.14;zm=1;glisse=true}info(k.nom+' : touchez le point pour '+(k.plateau?'le':'la')+' rentrer.')}else info(k.nom+(k.plateau?' : rentré.':' : rentrée.'));anime()}
+function tirer(k){const ouvre=!k.but;for(const t of tirs)t.but=0;if(ouvre){k.but=k.miroir?.33:k.caisse?.31:.27;if(view==3&&k.plateau){foc={z:k.z,y:k.y,w:.8,h:k.miroir?.9:.55};az=Math.PI/2+(k.miroir?.55:.25);el=k.miroir?.15:.72;zm=1;glisse=true}else if(view==3){const porte=k.z<L/2;foc={z:k.z,y:k.y-k.h/2+.17,w:1.25,h:k.h+.45};az=Math.PI/2+(porte?-.7:.7);el=.14;zm=1;glisse=true}info(k.nom+' : touchez le point pour '+(k.plateau?'le':'la')+' rentrer.')}else info(k.nom+(k.plateau?' : rentré.':' : rentrée.'));anime()}
 $('rb').onclick=rideau;let mo=0;const nm=['rosaces','cannage','éventails'];$('mb').onclick=()=>{mo=(mo+1)%3;cache.material.map=motifs[mo];$('mb').textContent='Cache radiateur : '+nm[mo];draw()};
 $('lb').onclick=()=>{names=!names;draw()};
 const teintes=['#f5f2ec','#e3d6c1','#c98763','#9cae9c','#b9b4ad'],noms=['blanc cassé','beige lin','terracotta','vert sauge','gris'];
