@@ -199,16 +199,16 @@ const huit=(sortes,c)=>c.map((col,i)=>[sortes[i%sortes.length],col]);
    trousse(.055,-.215,.2,.095,'#d99aa6');trousse(.055,-.11,.2,.095,'#2f2f34');
    for(let i=0;i<3;i++)pave(.05,-.045,.12,.014,.085,['#26262a','#b98a8f','#e9d8c4'][i],i*.015);
    for(let i=0;i<4;i++)couche(.19+0*i,-.035+i*.022,.009,.11,['#b0293f','#e58fa0','#8c3b4a','#d4af5a'][i]);
-   for(let i=0;i<7;i++)pave(.05+i*.012,.062,.006,.085,.075,['#cfe6dd','#f2d5dc','#d8d0ee'][i%3]); // patchs debout
+   for(let i=0;i<6;i++)pave(.05+i*.004,.062,.085,.007,.075,['#cfe6dd','#f2d5dc','#d8d0ee'][i%3],i*.0075); // patchs a plat
    pave(.16,.06,.15,.008,.08,'#f4f4f4');for(let i=0;i<2;i++)for(let j=0;j<4;j++)for(let q=0;q<5;q++)debout(.185+j*.034,.08+i*.038,.016,.006,q%2?'#ffffff':'#f1efea',.008+q*.0065); // disques de coton
    // soins des pieds : lime, rape, creme
    pave(.05,.17,.19,.008,.022,'#e59a7a');pave(.05,.2,.1,.022,.042,'#9aa7b0');pave(.15,.213,.08,.014,.016,'#3a3a40');couche(.07,.252,.014,.15,'#bfe0d8');couche(.22,.252,.01,.03,'#ffffff');
-   for(let i=0;i<3;i++)debout(.285,.175+i*.038,.017,.045,['#f2eee6','#e9c7b8','#c9d6e3'][i])}
+   for(let i=0;i<3;i++){couche(.25,.175+i*.038,.016,.065,['#f2eee6','#e9c7b8','#c9d6e3'][i]);couche(.315,.175+i*.038,.009,.014,'#d4af5a')}}
   if(n==1){ // produits capillaires
    const c=['#3b2418','#e8c27a','#1f1f22','#c98763','#f2eee6','#5b7d5a','#7a2f36','#d9a066'];
    for(let i=0;i<6;i++){const z=-.228+i*.062;couche(.05,z,.027,.19,c[i]);couche(.235,z,.027,.012,c[i],0,.012);couche(.247,z,.012,.035,i%2?'#1f1f22':'#d4af5a');pave(.09,z-.018,.09,.002,.036,'#f7f3ea',.0535)}
-   for(let i=0;i<3;i++){const x=.075+i*.095;debout(x,.175,.036,.05,c[[1,3,6][i]]);debout(x,.175,.038,.014,'#1f1f22',.05)}
-   for(let i=0;i<5;i++){debout(.06+i*.06,.238,.022,.085,c[(i+2)%8]);debout(.06+i*.06,.238,.008,.022,'#2e2e33',.085)}}
+   for(let i=0;i<3;i++){const x=.05+i*.095;couche(x,.155,.036,.062,c[[1,3,6][i]]);couche(x+.062,.155,.038,.016,'#1f1f22')}
+   for(let i=0;i<4;i++){const x=.05+(i%2)*.135,z=i<2?.211:.248;couche(x,z,.018,.095,c[(i+2)%8]);couche(x+.095,z,.008,.022,'#2e2e33')}}
   if(n==0){ // lisseurs, fer a boucler, peignes lisseurs, brosses soufflantes, peignes
    for(const[z,col,pl]of[[-.235,'#1f1f22','#d4af5a'],[-.185,'#d9a0a8','#8f9096']]){pave(.05,z-.016,.25,.018,.014,col);pave(.05,z+.003,.25,.018,.014,col);pave(.06,z-.002,.13,.012,.005,pl,.003);couche(.035,z,.011,.02,'#2e2e33');fil(.075,z,'#111114')}
    couche(.05,-.125,.022,.1,'#1f1f22');couche(.15,-.125,.017,.012,'#d4af5a');couche(.162,-.125,.016,.13,'#8a5a78',0,.012);pave(.18,-.112,.09,.004,.006,'#c7c9cf',.03);
