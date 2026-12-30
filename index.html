@@ -17,7 +17,7 @@ button.on{background:#2f4a3c;color:#fff}
 #n{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;font-size:12px;color:#555;max-width:240px}
 #st[hidden]{display:none}
 @media(max-width:430px){button{font-size:12px;padding:8px}.r{gap:4px}}
-#plus{display:contents}.t,#mn{display:none}
+#plus{display:contents}.t,#mn,#zo{display:none}
 @media(max-width:700px){
 #vues,#dr{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 2px 6px;scrollbar-width:none}#vues::-webkit-scrollbar,#dr::-webkit-scrollbar{display:none}
 #vues button,#dr button{flex:none;font-size:13px;padding:10px 12px}
@@ -27,7 +27,8 @@ button.on{background:#2f4a3c;color:#fff}
 #plus .t{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#666;margin:4px 2px 0}
 #plus .r,#plus #pl,#plus #pl[hidden]{position:static;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0}
 #plus button{box-shadow:none;background:#f0efec;white-space:normal;font-size:13px;padding:11px 8px;border-radius:12px}
-#plus button.on{background:#2f4a3c;color:#fff}#ob{display:none}#st[hidden],#tb[hidden]{display:none}}
+#plus button.on{background:#2f4a3c;color:#fff}#ob{display:none}#plus #zm,#plus #zp{display:none}
+#zo{display:flex;flex-direction:column;gap:8px;position:absolute;right:8px;bottom:100%;margin-bottom:10px}#zo button{width:48px;height:48px;padding:0;border-radius:50%;font-size:26px;line-height:1;font-weight:600}#plus.ouvert~#zo{display:none}#st[hidden],#tb[hidden]{display:none}}
 .f{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:auto;max-height:72%;display:flex;flex-direction:column;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #0004;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
 .f[hidden]{display:none}.f h2{font-size:15px;margin:0;display:flex;justify-content:space-between;align-items:center}
 .f small{color:#666;font-size:11px;margin:4px 0}
@@ -44,7 +45,7 @@ button.on{background:#2f4a3c;color:#fff}
 <div id="plus"><b class="t">Ambiance et film</b><div class="r"><button id="nb">🌙 Soir</button><button id="fb">▶ Film</button><button id="st" hidden>⏹ Stop</button><button id="vb">Ma vidéo</button><button id="ob">Réglages</button><button id="zm">−</button><button id="zp">+</button></div>
 <b class="t">Mon lit coffre</b><div class="r"><button id="lt">Lit : Zayron</button><button id="rg">📦 Ranger</button><button id="cf">Ouvrir le coffre</button></div>
 <b class="t">Réglages de la chambre</b><div id="pl" hidden><button id="cb">Rideau : blanc cassé</button><button id="mb">Cache radiateur : rosaces</button><button id="vo">Fermer les volets</button><button id="rb">Rideau : voir les étagères</button><button id="tb">Tête de lit : coussins</button><button id="kb">Coussins : terracotta</button><button id="tp">Tapis : carrés écrus, 261 × 249 cm</button><button id="lb">Noms</button></div>
-<b class="t">Aide</b><div class="r"><button onclick="window.open('https://claude.ai/new','_blank')">💬 Demander à Claude</button></div></div></div>
+<b class="t">Aide</b><div class="r"><button onclick="window.open('https://claude.ai/new','_blank')">💬 Demander à Claude</button></div></div><div id="zo"><button id="zp2" aria-label="Agrandir">+</button><button id="zm2" aria-label="Réduire">−</button></div></div>
 <input id="vf" type="file" accept="video/*" hidden>
 <script src="three.min.js"></script>
 <script>
@@ -579,6 +580,7 @@ function toucher(x,y){ray.setFromCamera({x:x/cv.clientWidth*2-1,y:1-y/cv.clientH
 cv.addEventListener('pointerdown',e=>{dx0=e.clientX;dy0=e.clientY});
 cv.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-dx0,e.clientY-dy0)<6)toucher(e.clientX,e.clientY)});
 $('ob').onclick=()=>{$('pl').hidden=!$('pl').hidden};
+$('zp2').onclick=()=>$('zp').click();$('zm2').onclick=()=>$('zm').click();
 // telephone : tous les boutons sont ranges dans un menu
 $('mn').onclick=()=>{$('plus').classList.toggle('ouvert')};$('plus').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.closest('#pl')&&b.id!='zm'&&b.id!='zp'&&b.id!='ob')$('plus').classList.remove('ouvert')});
 cv.addEventListener('pointerdown',()=>{$('pl').hidden=true;$('plus').classList.remove('ouvert');$('n').style.display='none'});
