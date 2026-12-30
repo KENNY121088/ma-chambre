@@ -374,7 +374,7 @@ frame(E,.36,.5,art(.36,.5,'#e9ddc9','#d9a066',2),W-.004,1.7,2.95,-Math.PI/2);
 const miroir=new T.Mesh(new T.CircleGeometry(.3,48),M('#dfe8ea')),ring=new T.Mesh(new T.TorusGeometry(.305,.018,10,60),M('#c9a96a'));
 for(const o of[miroir,ring]){o.position.set(2.55,1.65,L-.012);o.rotation.y=Math.PI;o.userData.a='deco';So.add(o)}
 // autre choix a la place du miroir : un demi-soleil en baguettes noires (110 cm de large, 55 de haut)
-const soleil=new T.Group();soleil.position.set(2.55,1.38,L-.012);soleil.rotation.y=Math.PI;soleil.userData.a='deco';
+const soleil=new T.Group();soleil.position.set(2.55,1.27,L-.012);soleil.rotation.y=Math.PI;soleil.userData.a='deco';
 {const noir=M('#262320'),lg=[.43,.1,.2,.33,.12,.26,.4,.14,.22,.36,.1,.28,.42,.13,.24,.38,.11,.3,.43,.3,.11,.38,.24,.13,.42,.28,.1,.36,.22,.14,.4,.26,.12,.33,.2,.1,.43],n=lg.length;
  lg.forEach((l,i)=>{const t=Math.PI*i/(n-1),r=.125+l/2,m=new T.Mesh(new T.BoxGeometry(l,.012,.014),noir);m.position.set(Math.cos(t)*r,Math.sin(t)*r,.012);m.rotation.z=t;m.castShadow=true;soleil.add(m)});
  const arc=new T.Mesh(new T.TorusGeometry(.12,.008,8,48,Math.PI),noir);arc.position.z=.012;soleil.add(arc);
