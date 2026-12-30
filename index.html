@@ -43,7 +43,7 @@ button.on{background:#2f4a3c;color:#fff}
 <div class="r" id="dr" hidden><button data-c="-1">Tout</button><button data-c="0">Sacs</button><button data-c="1">Commode</button><button data-c="2">Penderie 1</button><button data-c="3">Penderie 2</button></div>
 <div id="plus"><b class="t">Ambiance et film</b><div class="r"><button id="nb">🌙 Soir</button><button id="fb">▶ Film</button><button id="st" hidden>⏹ Stop</button><button id="vb">Ma vidéo</button><button id="ob">Réglages</button><button id="zm">−</button><button id="zp">+</button></div>
 <b class="t">Mon lit coffre</b><div class="r"><button id="lt">Lit : Zayron</button><button id="rg">📦 Ranger</button><button id="cf">Ouvrir le coffre</button></div>
-<b class="t">Réglages de la chambre</b><div id="pl" hidden><button id="cb">Rideau : blanc cassé</button><button id="mb">Cache radiateur : rosaces</button><button id="vo">Fermer les volets</button><button id="rb">Rideau : voir les étagères</button><button id="tb">Tête de lit : coussins</button><button id="tp">Tapis : carrés écrus, 261 × 249 cm</button><button id="lb">Noms</button></div>
+<b class="t">Réglages de la chambre</b><div id="pl" hidden><button id="cb">Rideau : blanc cassé</button><button id="mb">Cache radiateur : rosaces</button><button id="vo">Fermer les volets</button><button id="rb">Rideau : voir les étagères</button><button id="tb">Tête de lit : coussins</button><button id="kb">Coussins : terracotta</button><button id="tp">Tapis : carrés écrus, 261 × 249 cm</button><button id="lb">Noms</button></div>
 <b class="t">Aide</b><div class="r"><button onclick="window.open('https://claude.ai/new','_blank')">💬 Demander à Claude</button></div></div></div>
 <input id="vf" type="file" accept="video/*" hidden>
 <script src="three.min.js"></script>
@@ -144,9 +144,19 @@ const bouclette=toile((q,h)=>{q.fillStyle='#f1ece2';q.fillRect(0,0,1024,1024);q.
  P('M22 300 Q30 200 28 120 Q26 60 60 44');P('M86 300 L86 120 Q86 44 150 48 L196 54');P('M160 300 L160 160 Q160 104 208 104 Q258 104 258 160 L258 205 Q262 262 330 268 Q430 276 505 236');
  P('M292 150 Q372 164 430 110 Q470 72 505 60');P('M318 118 L500 100');P('M300 196 Q400 214 505 168');P('M228 300 Q300 250 380 300');P('M420 300 Q450 262 505 276');q.restore();
  for(let i=0;i<26000;i++){const x=h()*1024,y=h()*1024;q.fillStyle=h()<.5?'#ffffff16':'#3a140a14';q.beginPath();q.arc(x,y,1.5+h()*2.5,0,7);q.fill()}});
+const sauge=toile((q,h)=>{q.fillStyle='#f3f0e7';q.fillRect(0,0,1024,1024);q.save();q.scale(2,1024/307);q.strokeStyle='#7f9a78';q.lineCap='round';q.lineJoin='round';q.lineWidth=15;
+ for(const d of['M40 118 Q120 58 200 108 Q262 150 304 118','M58 192 Q140 150 200 200 Q232 242 190 292','M250 38 Q292 120 300 200 Q305 262 342 282','M300 200 Q330 92 382 50 Q440 28 490 70 Q502 128 468 120','M322 212 Q382 150 468 120','M332 232 Q420 242 492 200','M342 282 Q420 300 482 258','M96 252 Q138 300 100 300','M212 62 Q252 92 240 28','M150 250 Q170 210 200 200','M405 150 Q420 100 400 70'])q.stroke(new Path2D(d));q.restore();
+ for(let i=0;i<26000;i++){q.fillStyle=h()<.5?'#ffffff18':'#1f2a1c12';q.beginPath();q.arc(h()*1024,h()*1024,1.5+h()*2.5,0,7);q.fill()}});
+const fleurie=toile((q,h)=>{q.fillStyle='#f2efe4';q.fillRect(0,0,1024,1024);q.save();q.scale(2,1024/307);q.strokeStyle='#6f9a52';q.fillStyle='#6f9a52';q.lineCap='round';q.lineJoin='round';
+ const fleur=(cx,cy,R,n,a0)=>{for(let i=0;i<n;i++){const a=a0+i*2*Math.PI/n,l=R*(.82+.18*((i*7)%3)/2),w=.42,tx=cx+Math.cos(a)*l,ty=cy+Math.sin(a)*l;q.lineWidth=5;q.beginPath();q.moveTo(cx,cy);q.quadraticCurveTo(cx+Math.cos(a-w)*l*.75,cy+Math.sin(a-w)*l*.75,tx,ty);q.quadraticCurveTo(cx+Math.cos(a+w)*l*.75,cy+Math.sin(a+w)*l*.75,cx,cy);q.stroke();
+   q.lineWidth=1.6;for(const k of[-.22,-.08,.08,.22]){q.beginPath();q.moveTo(cx+Math.cos(a)*R*.16,cy+Math.sin(a)*R*.16);q.lineTo(cx+Math.cos(a+k)*l*.82,cy+Math.sin(a+k)*l*.82);q.stroke()}}
+  q.beginPath();q.arc(cx,cy,R*.15,0,7);q.fill()};
+ fleur(160,70,150,7,.3);fleur(400,84,120,7,.9);fleur(96,292,120,6,.1);fleur(430,300,125,6,.6);q.restore()});
+const cDeco=[],motifsC=[[bouclette,null,'terracotta'],[sauge,null,'vert bouclette'],[fleurie,null,'vert à fleurs']];
 const bouclette2=bouclette.clone();bouclette2.wrapS=T.RepeatWrapping;bouclette2.repeat.x=-1;bouclette2.offset.x=1;bouclette2.needsUpdate=true;
+motifsC[0][1]=bouclette2;for(const m of motifsC.slice(1)){const t=m[0].clone();t.wrapS=T.RepeatWrapping;t.repeat.x=-1;t.offset.x=1;t.needsUpdate=true;m[1]=t}
 for(const x of[.1,.75]){const b=moelleux(.6,.4,.15,'#ffffff',true);b.position.set(bx+x+.275,.8,L-.28);b.rotation.x=.8;
- const c=moelleux(.5,.3,.14,'#ffffff',true);c.material.map=x<.5?bouclette:bouclette2;c.position.set(bx+x+.28,.76,L-.5);c.rotation.x=.28}
+ const c=moelleux(.5,.3,.14,'#ffffff',true);c.material.map=x<.5?bouclette:bouclette2;cDeco.push(c);c.position.set(bx+x+.28,.76,L-.5);c.rotation.x=.28}
 
 // dressing blanc de 37 cm, tringles de face coulissantes (cotes en metres ; d = distance depuis le mur de la fenetre)
 const A=new T.Group();S.add(A);const metal=M('#c9a96a'),bl=new T.MeshLambertMaterial({color:'#f6f5f1',emissive:'#2c2c2a'}),alu=M('#9a9ca1'),chrome=M('#d8dade');
@@ -505,6 +515,16 @@ $('lt').onclick=()=>{lit=(lit+1)%2;try{localStorage.setItem('lit',lit)}catch(e){
 $('cf').onclick=()=>{butO=butO?0:1;fermeApres=false;if(!butO)objets.forEach(q=>q.t=range?1:0);if(butO&&view!=0)set(0);info(butO?'Le coffre est ouvert : le sommier se lève avec le matelas.':'');animerLit()};
 $('rg').onclick=()=>{range=!range;try{localStorage.setItem('range',range?'1':'0')}catch(e){}if(view!=0)set(0);butO=1;fermeApres=true;info(range?'Rangement : le coffre s’ouvre, les affaires vont dedans, puis il se referme.':'Le coffre s’ouvre et les affaires ressortent.');animerLit()};
 objets.forEach(q=>q.t=range?1:0);placerLit();
+let choixC=0;try{choixC=+localStorage.getItem('coussins')||0}catch(e){}
+function coussins(k){choixC=k%3;cDeco.forEach((c,i)=>{c.material.map=motifsC[choixC][i%2];c.material.needsUpdate=true});$('kb').textContent='Coussins : '+motifsC[choixC][2];try{localStorage.setItem('coussins',choixC)}catch(e){}draw()}
+$('kb').onclick=()=>coussins(choixC+1);coussins(choixC);
+// bouquet de pompons orange dans un vase en verre, bas pour ne pas gener l'image du projecteur
+{const g=new T.Group();g.position.set(X0+.56,.98,.37);D.add(g);const verre=new T.Mesh(new T.CylinderGeometry(.042,.042,.12,24,1,true),new T.MeshLambertMaterial({color:'#dfeef2',transparent:true,opacity:.38,side:T.DoubleSide,depthWrite:false}));verre.position.y=.06;g.add(verre);
+ const fd=new T.Mesh(new T.CylinderGeometry(.042,.042,.008,24),new T.MeshLambertMaterial({color:'#cfe2e8',transparent:true,opacity:.6}));fd.position.y=.004;g.add(fd);
+ const tige=M('#7f9a78'),pom=new T.MeshLambertMaterial({color:'#d9641c',flatShading:true}),coeur=M('#9a3d12');
+ [[0,.235,0],[.048,.205,.012],[-.046,.208,.018],[.012,.2,-.05],[-.02,.198,.052],[.05,.17,-.04],[-.055,.172,-.03]].forEach(([x,y,z],i)=>{
+  const a=new T.Vector3(x*.25,.01,z*.25),b=new T.Vector3(x,y,z),m=new T.Mesh(new T.CylinderGeometry(.0025,.0025,a.distanceTo(b),5),tige);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());g.add(m);
+  const p=new T.Mesh(new T.IcosahedronGeometry(.036,1),pom);p.position.set(x,y,z);p.rotation.set(i,i*2,i*3);p.castShadow=true;g.add(p);const c=new T.Mesh(new T.IcosahedronGeometry(.03,2),coeur);c.position.copy(p.position);g.add(c)})}
 function tapisSuivant(){if(tapis==0){if(taille>0)taille--;else tapis=1}else{if(taille<3)taille++;else tapis=0}solTapis.map=tapisTex[tapis];$('tp').textContent='Tapis : '+nomsTapis[tapis]+', '+poserTapis();draw()}
 $('tp').onclick=tapisSuivant;$('tp').textContent='Tapis : '+nomsTapis[0]+', '+poserTapis();
 // comme dans un jeu : on touche les objets
