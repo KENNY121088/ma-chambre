@@ -17,6 +17,17 @@ button.on{background:#2f4a3c;color:#fff}
 #n{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;font-size:12px;color:#555;max-width:240px}
 #st[hidden]{display:none}
 @media(max-width:430px){button{font-size:12px;padding:8px}.r{gap:4px}}
+#plus{display:contents}.t,#mn{display:none}
+@media(max-width:700px){
+#vues,#dr{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 2px 6px;scrollbar-width:none}#vues::-webkit-scrollbar,#dr::-webkit-scrollbar{display:none}
+#vues button,#dr button{flex:none;font-size:13px;padding:10px 12px}
+#mn{display:block;position:sticky;left:0;z-index:1;background:#2f4a3c;color:#fff}
+#plus{display:none;position:absolute;left:6px;right:6px;bottom:100%;margin-bottom:6px;box-sizing:border-box;max-height:62vh;overflow:auto;flex-direction:column;gap:6px;background:#fffffff5;border-radius:18px;padding:10px 10px 12px;box-shadow:0 -2px 18px #0003}
+#plus.ouvert{display:flex}
+#plus .t{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#666;margin:4px 2px 0}
+#plus .r,#plus #pl,#plus #pl[hidden]{position:static;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0}
+#plus button{box-shadow:none;background:#f0efec;white-space:normal;font-size:13px;padding:11px 8px;border-radius:12px}
+#plus button.on{background:#2f4a3c;color:#fff}#ob{display:none}#st[hidden],#tb[hidden]{display:none}}
 .f{position:fixed;left:0;right:0;bottom:0;max-width:520px;margin:auto;max-height:72%;display:flex;flex-direction:column;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 24px #0004;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
 .f[hidden]{display:none}.f h2{font-size:15px;margin:0;display:flex;justify-content:space-between;align-items:center}
 .f small{color:#666;font-size:11px;margin:4px 0}
@@ -27,13 +38,13 @@ button.on{background:#2f4a3c;color:#fff}
 #tot{font-size:17px;font-weight:700;margin-top:8px;text-align:right}
 #rep{overflow:auto;flex:1;min-height:60px;font-size:14px;white-space:pre-wrap;margin:6px 0}
 </style></head><body>
-<canvas id="c"></canvas><div id="info" hidden></div><div id="n">Glissez pour tourner. Touchez le rideau pour l’ouvrir, puis un point lumineux pour sortir une tringle. Vous pouvez aussi toucher le projecteur, la fenêtre, la lampe, le tapis ou la tête de lit. Dimensions en partie estimées.</div>
-<div id="bar"><div class="r"><button data-v="0" class="on">Ensemble</button><button data-v="1">Dessus</button><button data-v="2">Lit</button><button data-v="3">Dressing</button><button data-v="4">Mur</button><button id="bp">💶 Prix</button></div>
+<canvas id="c"></canvas><div id="info" hidden></div><div id="n">Glissez pour tourner. Touchez le rideau pour l’ouvrir, puis un point lumineux pour sortir une tringle. Vous pouvez aussi toucher le projecteur, la fenêtre ou le tapis. Dimensions en partie estimées.</div>
+<div id="bar"><div class="r" id="vues"><button id="mn">☰ Menu</button><button data-v="0" class="on">Ensemble</button><button data-v="1">Dessus</button><button data-v="2">Lit</button><button data-v="3">Dressing</button><button data-v="4">Mur</button><button id="bp">💶 Prix</button></div>
 <div class="r" id="dr" hidden><button data-c="-1">Tout</button><button data-c="0">Sacs</button><button data-c="1">Commode</button><button data-c="2">Penderie 1</button><button data-c="3">Penderie 2</button></div>
-<div class="r"><button id="nb">🌙 Soir</button><button id="fb">▶ Film</button><button id="st" hidden>⏹ Stop</button><button id="vb">Ma vidéo</button><button id="ob">Réglages</button><button id="zm">−</button><button id="zp">+</button></div>
-<div class="r"><button id="lt">Lit : Zayron</button><button id="rg">📦 Ranger</button><button id="cf">Ouvrir le coffre</button></div>
-<div class="r"><button onclick="window.open('https://claude.ai/new','_blank')">💬 Demander à Claude</button></div>
-<div id="pl" hidden><button id="cb">Rideau : blanc cassé</button><button id="mb">Cache radiateur : rosaces</button><button id="vo">Fermer les volets</button><button id="rb">Rideau : voir les étagères</button><button id="tb">Tête de lit : coussins</button><button id="tp">Tapis : carrés écrus, 261 × 249 cm</button><button id="lb">Noms</button></div></div>
+<div id="plus"><b class="t">Ambiance et film</b><div class="r"><button id="nb">🌙 Soir</button><button id="fb">▶ Film</button><button id="st" hidden>⏹ Stop</button><button id="vb">Ma vidéo</button><button id="ob">Réglages</button><button id="zm">−</button><button id="zp">+</button></div>
+<b class="t">Mon lit coffre</b><div class="r"><button id="lt">Lit : Zayron</button><button id="rg">📦 Ranger</button><button id="cf">Ouvrir le coffre</button></div>
+<b class="t">Réglages de la chambre</b><div id="pl" hidden><button id="cb">Rideau : blanc cassé</button><button id="mb">Cache radiateur : rosaces</button><button id="vo">Fermer les volets</button><button id="rb">Rideau : voir les étagères</button><button id="tb">Tête de lit : coussins</button><button id="tp">Tapis : carrés écrus, 261 × 249 cm</button><button id="lb">Noms</button></div>
+<b class="t">Aide</b><div class="r"><button onclick="window.open('https://claude.ai/new','_blank')">💬 Demander à Claude</button></div></div></div>
 <input id="vf" type="file" accept="video/*" hidden>
 <script src="three.min.js"></script>
 <script>
@@ -80,7 +91,7 @@ box(F,.68,2.18,L-.16,1.06,.26,.16,white,false);
 const curM=M('#f5f2ec');
 box(F,.44,2.482,L-.27,1.5,.018,.09,white,false);
 // applique
-box(So,2.0,1.02,L-.09,.12,.14,.09,M('#ffe3ae'),false);
+
 // commodes
 const D=new T.Group();S.add(D);const X0=W-2.1;
 for(let i=0;i<3;i++){const x=X0+i*.7;box(D,x+.003,0,.01,.694,.96,.48,white);box(D,x,.96,0,.7,.02,.5,white);
@@ -127,8 +138,15 @@ function moelleux(w,h,d,col,debout){const geo=new T.BoxGeometry(w,h,d,24,24,24),
  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const u=2*x/w,v=debout?2*y/h:2*z/d,k=Math.pow(Math.max(0,(1-u**4)*(1-v**4)),.45)*.93+.07;
   if(debout){z*=k;x*=1-.07*v*v*0+0;x*=1-.09*(1-v*v);y*=1-.09*(1-u*u)}else{y*=k;x*=1-.08*(1-v*v);z*=1-.1*(1-u*u)}p.setXYZ(i,x,y,z)}
  geo.computeVertexNormals();const o=new T.Mesh(geo,M(col));o.castShadow=true;B.add(o);return o}
+// coussin 50 x 30 creme a bandes bouclette terracotta (celui choisi par Sandy)
+const bouclette=toile((q,h)=>{q.fillStyle='#f1ece2';q.fillRect(0,0,1024,1024);q.save();q.scale(2,1024/307);q.strokeStyle='#9a3d22';q.lineCap='round';q.lineJoin='round';q.lineWidth=34;
+ const P=d=>q.stroke(new Path2D(d));
+ P('M22 300 Q30 200 28 120 Q26 60 60 44');P('M86 300 L86 120 Q86 44 150 48 L196 54');P('M160 300 L160 160 Q160 104 208 104 Q258 104 258 160 L258 205 Q262 262 330 268 Q430 276 505 236');
+ P('M292 150 Q372 164 430 110 Q470 72 505 60');P('M318 118 L500 100');P('M300 196 Q400 214 505 168');P('M228 300 Q300 250 380 300');P('M420 300 Q450 262 505 276');q.restore();
+ for(let i=0;i<26000;i++){const x=h()*1024,y=h()*1024;q.fillStyle=h()<.5?'#ffffff16':'#3a140a14';q.beginPath();q.arc(x,y,1.5+h()*2.5,0,7);q.fill()}});
+const bouclette2=bouclette.clone();bouclette2.wrapS=T.RepeatWrapping;bouclette2.repeat.x=-1;bouclette2.offset.x=1;bouclette2.needsUpdate=true;
 for(const x of[.1,.75]){const b=moelleux(.6,.4,.15,'#ffffff',true);b.position.set(bx+x+.275,.8,L-.28);b.rotation.x=.8;
- const c=moelleux(.46,.32,.15,x<.5?'#b5644c':'#7d9180',true);c.position.set(bx+x+.28,.77,L-.5);c.rotation.x=.28}
+ const c=moelleux(.5,.3,.14,'#ffffff',true);c.material.map=x<.5?bouclette:bouclette2;c.position.set(bx+x+.28,.76,L-.5);c.rotation.x=.28}
 
 // dressing blanc de 37 cm, tringles de face coulissantes (cotes en metres ; d = distance depuis le mur de la fenetre)
 const A=new T.Group();S.add(A);const metal=M('#c9a96a'),bl=new T.MeshLambertMaterial({color:'#f6f5f1',emissive:'#2c2c2a'}),alu=M('#9a9ca1'),chrome=M('#d8dade');
@@ -296,8 +314,9 @@ const d1=drape(rid,L,2.48,'#f5f2ec',.03);d1.rotation.y=Math.PI/2;d1.position.set
 curM.side=T.DoubleSide;curM.emissive.set('#282724');
 for(const[x,bord]of[[.66,-.23],[1.72,.23]]){const geo=new T.PlaneGeometry(.46,2.48,90,60),q=geo.attributes.position;
  for(let i=0;i<q.count;i++){const u=q.getX(i),y=q.getY(i),f=1;q.setX(i,bord+(u-bord)*f);q.setZ(i,(Math.sin(u*55)*.038+Math.sin(u*23)*.012)*(.6+.4*f))}
- geo.computeVertexNormals();const d=new T.Mesh(geo,curM);d.scale.z=.4;d.position.set(x,1.26,L-.075);d.castShadow=d.receiveShadow=true;F.add(d);}
-const voile=drape(F,1.4,2.48,'#d98663',.007);voile.position.set(1.19,1.26,L-.062);voile.material.transparent=true;voile.material.opacity=.5;voile.material.depthWrite=false;voile.material.emissive.set('#4a281c');voile.castShadow=false;voile.userData.a='volet';
+ for(let i=0;i<q.count;i++){const t=Math.max(0,Math.min(1,(q.getY(i)+.05)/.85)),k=t*t*(3-2*t);q.setZ(i,(q.getZ(i)*(.4+.6*k)-.16*k)/.4)}
+ geo.computeVertexNormals();const d=new T.Mesh(geo,curM);d.scale.z=.4;d.position.set(x,1.26,L-.085);d.castShadow=d.receiveShadow=true;F.add(d);}
+const voile=drape(F,1.4,2.48,'#d98663',.007);voile.position.set(1.19,1.26,L-.05);{const g=new T.PlaneGeometry(1.4,2.48,200,40),q=g.attributes.position;for(let i=0;i<q.count;i++){const u=q.getX(i),t=Math.max(0,Math.min(1,(q.getY(i)+.05)/.85)),k=t*t*(3-2*t);q.setZ(i,Math.sin(u*38)*.007+Math.sin(u*17)*.00245-.136*k)}g.computeVertexNormals();voile.geometry=g}voile.material.transparent=true;voile.material.opacity=.5;voile.material.depthWrite=false;voile.material.emissive.set('#4a281c');voile.castShadow=false;voile.userData.a='volet';
 const rid2=new T.Group();A.add(rid2);rid2.visible=false;for(const z of[.14,L-.14]){const d=drape(rid2,.28,2.48,'#f5f2ec',.06);d.rotation.y=Math.PI/2;d.position.set(.43,1.26,z)}
 box(A,.4,2.482,0,.06,.018,L,white,false);
 // radiateur, cache-radiateur et etageres
@@ -337,7 +356,7 @@ const miroir=new T.Mesh(new T.CircleGeometry(.3,48),M('#dfe8ea')),ring=new T.Mes
 for(const o of[miroir,ring]){o.position.set(2.55,1.65,L-.012);o.rotation.y=Math.PI;So.add(o)}
 for(let i=0;i<14;i++){const a=i*.45,l=new T.Mesh(new T.SphereGeometry(.035,8,6),M('#4f7a4a'));l.scale.set(.7,1.6,.3);l.position.set(2.55+Math.cos(2.2+a*.22)*.34,1.65+Math.sin(2.2+a*.22)*.34,L-.04);l.rotation.z=a;So.add(l)}
 function lamp(p,x,y,z){const sh=new T.Mesh(new T.CylinderGeometry(.05,.085,.13,20),new T.MeshBasicMaterial({color:'#ffe6b8'}));sh.position.set(x,y,z);p.add(sh);sh.userData.a='soir';box(p,x,y-.02,z-.01,W-x,.015,.02,metal,false)}
-lamp(E,W-.11,1.05,L-.22);
+
 frame(N,.2,.28,art(.2,.28,'#efe6d6','#4d5e50',1),.14,1.7,.004,0);
 // deux vases sobres a gauche, dans les memes tons que ceux de droite
 {const vase=(x,pts,c)=>{const v=new T.Mesh(new T.LatheGeometry(pts.map(([r,y])=>new T.Vector2(r,y)),32),new T.MeshLambertMaterial({color:c,side:T.DoubleSide}));v.position.set(x,.98,.3);v.castShadow=true;D.add(v)};
@@ -542,7 +561,9 @@ function toucher(x,y){ray.setFromCamera({x:x/cv.clientWidth*2-1,y:1-y/cv.clientH
 cv.addEventListener('pointerdown',e=>{dx0=e.clientX;dy0=e.clientY});
 cv.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-dx0,e.clientY-dy0)<6)toucher(e.clientX,e.clientY)});
 $('ob').onclick=()=>{$('pl').hidden=!$('pl').hidden};
-cv.addEventListener('pointerdown',()=>{$('pl').hidden=true;$('n').style.display='none'});
+// telephone : tous les boutons sont ranges dans un menu
+$('mn').onclick=()=>{$('plus').classList.toggle('ouvert')};$('plus').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.closest('#pl')&&b.id!='zm'&&b.id!='zp'&&b.id!='ob')$('plus').classList.remove('ouvert')});
+cv.addEventListener('pointerdown',()=>{$('pl').hidden=true;$('plus').classList.remove('ouvert');$('n').style.display='none'});
 // sa propre video, lue depuis le telephone sans etre envoyee nulle part
 // la video reste sur l'appareil : choisie une fois, Film la lance ensuite directement
 function coffre(mode,f){try{const o=indexedDB.open('chambre',1);o.onupgradeneeded=()=>o.result.createObjectStore('v');
