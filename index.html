@@ -38,7 +38,7 @@ button.on{background:#2f4a3c;color:#fff}
 #tot{font-size:17px;font-weight:700;margin-top:8px;text-align:right}
 #rep{overflow:auto;flex:1;min-height:60px;font-size:14px;white-space:pre-wrap;margin:6px 0}
 </style></head><body>
-<canvas id="c"></canvas><div id="info" hidden></div><div id="n">Glissez pour tourner. Touchez le rideau pour l’ouvrir, puis un point lumineux pour sortir une tringle. Vous pouvez aussi toucher le projecteur, la fenêtre ou le tapis. Touchez le bas du lit pour ouvrir le coffre, puis un tas d’affaires pour le ranger. Dimensions en partie estimées.</div>
+<canvas id="c"></canvas><div id="info" hidden></div><div id="n">Glissez pour tourner. Touchez le rideau pour l’ouvrir, puis un point lumineux pour sortir une tringle. Vous pouvez aussi toucher le projecteur, la fenêtre ou le tapis. Sur le lit : touchez le dessus pour ouvrir le coffre, la tête de lit pour changer de lit, les coussins pour changer de coussins, un tas d’affaires pour le ranger. Dimensions en partie estimées.</div>
 <div id="bar"><div class="r" id="vues"><button id="mn">☰ Menu</button><button data-v="0" class="on">Ensemble</button><button data-v="1">Dessus</button><button data-v="2">Lit</button><button data-v="3">Dressing</button><button data-v="4">Mur</button><button id="bp">💶 Prix</button></div>
 <div class="r" id="dr" hidden><button data-c="-1">Tout</button><button data-c="0">Sacs</button><button data-c="1">Commode</button><button data-c="2">Penderie 1</button><button data-c="3">Penderie 2</button></div>
 <div id="plus"><b class="t">Ambiance et film</b><div class="r"><button id="nb">🌙 Soir</button><button id="fb">▶ Film</button><button id="st" hidden>⏹ Stop</button><button id="vb">Ma vidéo</button><button id="ob">Réglages</button><button id="zm">−</button><button id="zp">+</button></div>
@@ -486,12 +486,12 @@ defs.forEach((d,k)=>{const g=lits[k],x0=W-.03-d.larg,z0=L-2.0,z1=L-d.tete,m=M(d.
  box(g,x0,d.pied,z0,d.larg,d.haut-d.pied,.05,m);box(g,x0,d.pied,z1-.05,d.larg,d.haut-d.pied,.05,m);box(g,x0,d.pied,z0,.05,d.haut-d.pied,z1-z0,m);box(g,x0+d.larg-.05,d.pied,z0,.05,d.haut-d.pied,z1-z0,m);
  box(g,x0+.05,d.fond-.02,z0+.05,d.larg-.1,.02,z1-z0-.1,dedans);
  if(k==0){for(const[x,z]of[[x0+.07,z0+.07],[x0+d.larg-.07,z0+.07],[x0+.07,L-.07],[x0+d.larg-.07,L-.07]]){const p=new T.Mesh(new T.CylinderGeometry(.022,.012,d.pied,12),noir);p.position.set(x,d.pied/2,z);g.add(p)}
-  box(g,x0,d.pied,L-.06,d.larg,1.0-d.pied,.06,m);
-  for(const u of[.375,1.125]){const c=moelleux(.72,.6,.2,d.col,true);B.remove(c);g.add(c);c.position.set(x0+u,.8,L-.17);c.rotation.x=.16}}
+  box(g,x0,d.pied,L-.06,d.larg,1.0-d.pied,.06,m).userData.a='changelit';
+  for(const u of[.375,1.125]){const c=moelleux(.72,.6,.2,d.col,true);B.remove(c);g.add(c);c.position.set(x0+u,.8,L-.17);c.rotation.x=.16;c.userData.a='changelit'}}
  else{const ch=M('#cfd2d6');for(const[x,z]of[[x0+.08,z0+.06],[x0+d.larg/2-.05,z0+.06],[x0+d.larg/2+.05,z0+.06],[x0+d.larg-.08,z0+.06],[x0+.08,L-.14],[x0+d.larg-.08,L-.14]]){const p=new T.Mesh(new T.CylinderGeometry(.018,.022,d.pied,12),ch);p.position.set(x,d.pied/2,z);g.add(p)}
   box(g,x0+d.larg/2-.003,d.pied,z0-.002,.006,d.haut-d.pied,.004,M('#b3a892'),false);
   const w=d.larg/5;for(let i=0;i<5;i++){const f=new T.Shape(),h=1.11-(i%4==0?.02:0);f.moveTo(0,0);f.lineTo(0,h-w/2);f.absarc(w/2,h-w/2,w/2-.004,Math.PI,0,true);f.lineTo(w-.008,0);f.lineTo(0,0);
-   const o=new T.Mesh(new T.ExtrudeGeometry(f,{depth:.04,bevelThickness:.03,bevelSize:.012,bevelSegments:5,curveSegments:24}),m);o.position.set(x0+i*w+.004,d.pied,L-.085);o.castShadow=true;g.add(o)}}
+   const o=new T.Mesh(new T.ExtrudeGeometry(f,{depth:.04,bevelThickness:.03,bevelSize:.012,bevelSegments:5,curveSegments:24}),m);o.position.set(x0+i*w+.004,d.pied,L-.085);o.castShadow=true;o.userData.a='changelit';g.add(o)}}
  const so=box(pivot,x0+.05,-.035,-(1.9+.02),d.larg-.1,.035,1.9+.02,M('#6b5a48'));so.visible=false;sommiers.push(so)});
 // les affaires a ranger : piles de vetements, boites plates, plaid
 const objets=[];{const mk=(w,h,p,col,rond)=>{let o;if(rond){o=moelleux(w,h,p,col,false);B.remove(o)}else{o=new T.Mesh(new T.BoxGeometry(w,h,p),M(col));o.castShadow=true}affaires.add(o);return o};
@@ -502,7 +502,7 @@ const objets=[];{const mk=(w,h,p,col,rond)=>{let o;if(rond){o=moelleux(w,h,p,col
 const recul=.11;lits.forEach(g=>g.position.z=-recul);
 let lit=0,ouvert2=0,butO=0,animLit=0,fermeApres=false;const rangeG=[0,0];try{lit=+localStorage.getItem('lit')||0;const r=localStorage.getItem('range')||'';rangeG[0]=r[0]=='1'?1:0;rangeG[1]=(r.length>1?r[1]:r[0])=='1'?1:0}catch(e){}
 // on touche le lit : le coffre s'ouvre ou se ferme ; on touche un tas (a cote du lit, devant le lit) : il va dans le coffre
-objets.forEach((q,i)=>{q.g=i<12?0:1;q.o.userData.a='bazar'+q.g});lits.forEach(g=>g.userData.a='coffre');sommiers.forEach(o=>o.userData.a='coffre');
+objets.forEach((q,i)=>{q.g=i<12?0:1;q.o.userData.a='bazar'+q.g});lits.forEach(g=>g.userData.a='coffre');literie.userData.a='coffre';sommiers.forEach(o=>o.userData.a='coffre');
 const tout=()=>rangeG[0]&&rangeG[1],memo=()=>{try{localStorage.setItem('range',''+rangeG[0]+rangeG[1])}catch(e){}};
 function placerLit(){const d=defs[lit],x0=W-.03-d.larg;lits.forEach((g,i)=>g.visible=i==lit);sommiers.forEach((o,i)=>o.visible=i==lit);
  pivot.position.set(0,d.haut,L-d.tete-.02-recul);pivot.rotation.x=ouvert2*.62;
@@ -514,7 +514,7 @@ function animerLit(){if(animLit)return;let av=performance.now();const pas=ms=>{c
  let ok=true;for(const q of objets){if(!rangeG[q.g]||q.t==1)continue;bouge=true;if(ouvert2>.9&&ok)q.t=Math.min(1,q.t+dt*1.9);ok=q.t>.3}
  ok=true;for(let i=objets.length-1;i>=0;i--){const q=objets[i];if(rangeG[q.g]||q.t==0)continue;bouge=true;if(ouvert2>.9&&ok)q.t=Math.max(0,q.t-dt*1.9);ok=q.t<.7}
  if(!bouge&&fermeApres){fermeApres=false;butO=0;bouge=true}placerLit();draw();animLit=bouge?requestAnimationFrame(pas):0};animLit=requestAnimationFrame(pas)}
-function coffreLit(){butO=butO?0:1;fermeApres=false;if(!butO)objets.forEach(q=>q.t=rangeG[q.g]);info(butO?'Le coffre est ouvert. Touchez un tas d’affaires pour le ranger dedans, puis le lit pour refermer.':'');animerLit()}
+function coffreLit(){butO=butO?0:1;fermeApres=false;if(!butO)objets.forEach(q=>q.t=rangeG[q.g]);info(butO?'Le coffre est ouvert. Touchez un tas d’affaires pour le ranger dedans, puis le dessus du lit pour refermer.':'');animerLit()}
 function bazar(g){rangeG[g]=rangeG[g]?0:1;memo();butO=1;fermeApres=false;info(rangeG[g]?(g?'Le tas de devant va dans le coffre.':'Le tas à côté du lit va dans le coffre.')+' Touchez le lit pour refermer.':'Les affaires ressortent du coffre.');animerLit()}
 $('lt').onclick=()=>{lit=(lit+1)%2;try{localStorage.setItem('lit',lit)}catch(e){}placerLit();info(defs[lit].info);draw()};
 $('cf').onclick=()=>{if(!butO&&view!=0)set(0);coffreLit()};
@@ -575,7 +575,7 @@ function toucher(x,y){ray.setFromCamera({x:x/cv.clientWidth*2-1,y:1-y/cv.clientH
  if(rp==2&&view!=2&&view!=4){let k=null,m=28;for(const t of tirs){if(!t.o.visible)continue;const q=t.o.getWorldPosition(new T.Vector3()).project(cam),d=Math.hypot((q.x+1)/2*cv.clientWidth-x,(1-q.y)/2*cv.clientHeight-y);if(d<m){m=d;k=t}}if(k){tirer(k);return}}
  for(const h of ray.intersectObjects(S.children,true)){let o=h.object,a=null,vu=true,rd=false;
   var tr=null,co=null;for(;o;o=o.parent){tr=tr||o.userData.tir;if(co==null&&o.userData.col!=null)co=o.userData.col;if(!o.visible)vu=false;a=a||o.userData.a;if(o==rid||o==rid2)rd=true}
-  if(!vu)continue;if(tr&&tr.direct)tirer(tr);else if(tr||co!=null){}else if(rd)rideau();else if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='coussin'){coussins(choixC+1);info('Coussins : '+motifsC[choixC][2]+'. Touchez-les encore pour changer.')}else if(a=='coffre')coffreLit();else if(a=='bazar0'||a=='bazar1')bazar(+a[5]);else if(a=='tapis')tapisSuivant();else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();return}}
+  if(!vu)continue;if(tr&&tr.direct)tirer(tr);else if(tr||co!=null){}else if(rd)rideau();else if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='coussin'){coussins(choixC+1);info('Coussins : '+motifsC[choixC][2]+'. Touchez-les encore pour changer.')}else if(a=='changelit')$('lt').click();else if(a=='coffre')coffreLit();else if(a=='bazar0'||a=='bazar1')bazar(+a[5]);else if(a=='tapis')tapisSuivant();else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();return}}
 cv.addEventListener('pointerdown',e=>{dx0=e.clientX;dy0=e.clientY});
 cv.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-dx0,e.clientY-dy0)<6)toucher(e.clientX,e.clientY)});
 $('ob').onclick=()=>{$('pl').hidden=!$('pl').hidden};
