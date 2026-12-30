@@ -39,7 +39,7 @@ button.on{background:#2f4a3c;color:#fff}
 #tot{font-size:17px;font-weight:700;margin-top:8px;text-align:right}
 #rep{overflow:auto;flex:1;min-height:60px;font-size:14px;white-space:pre-wrap;margin:6px 0}
 </style></head><body>
-<canvas id="c"></canvas><div id="info" hidden></div><div id="n">Glissez pour tourner. Touchez le rideau pour l’ouvrir, puis un point lumineux pour sortir une tringle. Touchez l’image du projecteur sur le mur pour mettre une télé de 65 pouces à la place. Vous pouvez aussi toucher le projecteur, la fenêtre ou le tapis. Sur le lit : touchez le dessus pour ouvrir le coffre, la tête de lit pour changer de lit, les coussins pour changer de coussins, un tas d’affaires pour le ranger. Dimensions en partie estimées.</div>
+<canvas id="c"></canvas><div id="info" hidden></div><div id="n">Glissez pour tourner. Touchez le rideau pour l’ouvrir, puis un point lumineux pour sortir une tringle. Touchez l’image du projecteur sur le mur pour mettre une télé de 65 pouces à la place. Vous pouvez aussi toucher le projecteur, la fenêtre ou le tapis. Sur le lit : touchez le dessus pour ouvrir le coffre, la tête de lit pour changer de lit, les coussins pour changer de coussins, le miroir au-dessus du lit pour mettre la déco soleil, un tas d’affaires pour le ranger. Dimensions en partie estimées.</div>
 <div id="bar"><div class="r" id="vues"><button id="mn">☰ Menu</button><button data-v="0" class="on">Ensemble</button><button data-v="1">Dessus</button><button data-v="2">Lit</button><button data-v="3">Dressing</button><button data-v="4">Mur</button><button id="bp">💶 Prix</button></div>
 <div class="r" id="dr" hidden><button data-c="-1">Tout</button><button data-c="0">Sacs</button><button data-c="1">Commode</button><button data-c="2">Penderie 1</button><button data-c="3">Penderie 2</button></div>
 <div id="plus"><b class="t">Ambiance et film</b><div class="r"><button id="nb">🌙 Soir</button><button id="fb">▶ Film</button><button id="st" hidden>⏹ Stop</button><button id="vb">Ma vidéo</button><button id="ob">Réglages</button><button id="zm">−</button><button id="zp">+</button></div>
@@ -372,8 +372,18 @@ frame(E,.36,.5,art(.36,.5,'#efe6d6','#b5644c',0),W-.004,1.7,1.75,-Math.PI/2);
 frame(E,.5,.68,art(.5,.68,'#f4f0e6','#4d5e50',1),W-.004,1.78,2.35,-Math.PI/2);
 frame(E,.36,.5,art(.36,.5,'#e9ddc9','#d9a066',2),W-.004,1.7,2.95,-Math.PI/2);
 const miroir=new T.Mesh(new T.CircleGeometry(.3,48),M('#dfe8ea')),ring=new T.Mesh(new T.TorusGeometry(.305,.018,10,60),M('#c9a96a'));
-for(const o of[miroir,ring]){o.position.set(2.55,1.65,L-.012);o.rotation.y=Math.PI;So.add(o)}
-for(let i=0;i<14;i++){const a=i*.45,l=new T.Mesh(new T.SphereGeometry(.035,8,6),M('#4f7a4a'));l.scale.set(.7,1.6,.3);l.position.set(2.55+Math.cos(2.2+a*.22)*.34,1.65+Math.sin(2.2+a*.22)*.34,L-.04);l.rotation.z=a;So.add(l)}
+for(const o of[miroir,ring]){o.position.set(2.55,1.65,L-.012);o.rotation.y=Math.PI;o.userData.a='deco';So.add(o)}
+// autre choix a la place du miroir : un demi-soleil en baguettes noires (110 cm de large, 55 de haut)
+const soleil=new T.Group();soleil.position.set(2.55,1.38,L-.012);soleil.rotation.y=Math.PI;soleil.userData.a='deco';
+{const noir=M('#262320'),lg=[.43,.1,.2,.33,.12,.26,.4,.14,.22,.36,.1,.28,.42,.13,.24,.38,.11,.3,.43,.3,.11,.38,.24,.13,.42,.28,.1,.36,.22,.14,.4,.26,.12,.33,.2,.1,.43],n=lg.length;
+ lg.forEach((l,i)=>{const t=Math.PI*i/(n-1),r=.125+l/2,m=new T.Mesh(new T.BoxGeometry(l,.012,.014),noir);m.position.set(Math.cos(t)*r,Math.sin(t)*r,.012);m.rotation.z=t;m.castShadow=true;soleil.add(m)});
+ const arc=new T.Mesh(new T.TorusGeometry(.12,.008,8,48,Math.PI),noir);arc.position.z=.012;soleil.add(arc);
+ const zoneS=new T.Mesh(new T.PlaneGeometry(1.12,.57),new T.MeshBasicMaterial({visible:false}));zoneS.position.set(0,.28,.03);soleil.add(zoneS)}
+So.add(soleil);var deco=+(localStorage.getItem('deco')||0);
+function choisirDeco(v,dire){deco=v%2;try{localStorage.setItem('deco',deco)}catch(e){}miroir.visible=ring.visible=!deco;soleil.visible=!!deco;for(const f of feuilles)f.visible=!deco;if(dire){info(deco?'Déco soleil en baguettes noires. Touchez-la pour remettre le miroir.':'Miroir rond. Touchez-le pour mettre la déco soleil.');draw()}}
+const feuilles=[];
+for(let i=0;i<14;i++){const a=i*.45,l=new T.Mesh(new T.SphereGeometry(.035,8,6),M('#4f7a4a'));l.scale.set(.7,1.6,.3);l.position.set(2.55+Math.cos(2.2+a*.22)*.34,1.65+Math.sin(2.2+a*.22)*.34,L-.04);l.rotation.z=a;l.userData.a='deco';feuilles.push(l);So.add(l)}
+choisirDeco(deco,false);
 function lamp(p,x,y,z){const sh=new T.Mesh(new T.CylinderGeometry(.05,.085,.13,20),new T.MeshBasicMaterial({color:'#ffe6b8'}));sh.position.set(x,y,z);p.add(sh);sh.userData.a='soir';box(p,x,y-.02,z-.01,W-x,.015,.02,metal,false)}
 
 frame(N,.2,.28,art(.2,.28,'#efe6d6','#4d5e50',1),.14,1.7,.004,0);
@@ -589,7 +599,7 @@ function toucher(x,y){ray.setFromCamera({x:x/cv.clientWidth*2-1,y:1-y/cv.clientH
  if(rp==2&&view!=2&&view!=4){let k=null,m=28;for(const t of tirs){if(!t.o.visible)continue;const q=t.o.getWorldPosition(new T.Vector3()).project(cam),d=Math.hypot((q.x+1)/2*cv.clientWidth-x,(1-q.y)/2*cv.clientHeight-y);if(d<m){m=d;k=t}}if(k){tirer(k);return}}
  for(const h of ray.intersectObjects(S.children,true)){let o=h.object,a=null,vu=true,rd=false;
   var tr=null,co=null;for(;o;o=o.parent){tr=tr||o.userData.tir;if(co==null&&o.userData.col!=null)co=o.userData.col;if(!o.visible)vu=false;a=a||o.userData.a;if(o==rid||o==rid2)rd=true}
-  if(!vu)continue;if(tr&&tr.direct)tirer(tr);else if(tr||co!=null){}else if(rd)rideau();else if(a=='tele')mettreTele(!tele,true);else if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='coussin'){coussins(choixC+1);info('Coussins : '+motifsC[choixC][2]+'. Touchez-les encore pour changer.')}else if(a=='changelit')$('lt').click();else if(a=='coffre')coffreLit();else if(a=='bazar0'||a=='bazar1')bazar(+a[5]);else if(a=='tapis')tapisSuivant();else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();return}}
+  if(!vu)continue;if(tr&&tr.direct)tirer(tr);else if(tr||co!=null){}else if(rd)rideau();else if(a=='tele')mettreTele(!tele,true);else if(a=='deco')choisirDeco(deco+1,true);else if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='coussin'){coussins(choixC+1);info('Coussins : '+motifsC[choixC][2]+'. Touchez-les encore pour changer.')}else if(a=='changelit')$('lt').click();else if(a=='coffre')coffreLit();else if(a=='bazar0'||a=='bazar1')bazar(+a[5]);else if(a=='tapis')tapisSuivant();else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();return}}
 cv.addEventListener('pointerdown',e=>{dx0=e.clientX;dy0=e.clientY});
 cv.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-dx0,e.clientY-dy0)<6)toucher(e.clientX,e.clientY)});
 $('ob').onclick=()=>{$('pl').hidden=!$('pl').hidden};
