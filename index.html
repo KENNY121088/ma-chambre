@@ -107,11 +107,11 @@ for(const[col,b,a]of[['#4b3566',420,70],['#22213f',490,55]]){g.fillStyle=col;g.b
 const scr=new T.Mesh(new T.PlaneGeometry(2.16,1.21),new T.MeshBasicMaterial({map:new T.CanvasTexture(c2)}));scr.position.set(2.245,1.875,.006);scr.scale.set(.958,.958,1);N.add(scr);scr.visible=false;scr.userData.a='tele';
 // endroit du mur ou arrive l'image : on le touche pour mettre une tele a la place
 const murImg=new T.Mesh(new T.PlaneGeometry(2.07,1.16),new T.MeshBasicMaterial({visible:false}));murImg.position.set(2.245,1.875,.004);murImg.userData.a='tele';N.add(murImg);
-// tele Samsung 65 pouces posee sur ses pieds sur la commode : 144,41 de large, 88,22 de haut avec les pieds, 22,2 de profondeur aux pieds
-const TVZ=.14,TVY=.98+.05+.416,tv=new T.Group();tv.userData.a='tele';tv.position.set(cx,TVY,TVZ);
+// tele Samsung 65 pouces fixee au mur, sans les pieds : 144,41 de large, environ 83 de haut
+const TVZ=.03,TVY=1.62,tv=new T.Group();tv.userData.a='tele';tv.position.set(cx,TVY,TVZ);
 {const c=new T.Mesh(new T.BoxGeometry(1.4441,.832,.026),M('#15171a'));c.position.z=.013;tv.add(c);
  const d=new T.Mesh(new T.PlaneGeometry(1.424,.797),new T.MeshStandardMaterial({color:'#05070a',roughness:.18,metalness:.5}));d.position.set(0,.006,.0265);tv.add(d);
- for(const x of[-.5,.5]){const f=new T.Mesh(new T.BoxGeometry(.03,.012,.222),M('#1c1e22'));f.position.set(x,-.416-.044,.013);tv.add(f);const g=new T.Mesh(new T.BoxGeometry(.03,.05,.03),M('#1c1e22'));g.position.set(x,-.416-.025,.013);tv.add(g)}}
+}
 N.add(tv);tv.visible=false;
 // lit
 const B=new T.Group();S.add(B);const bx=W-1.43,bz=L-2.02;
@@ -405,7 +405,7 @@ for(const y of[1.02,1.44,1.8,2.16])led(C,.34,y,L-.86,.012,.01,.84);
 led(A,.37,2.47,0,.012,.012,L);
 const pts=[[W-.5,1.1,.12,1.2],[1.7,.12,2.3,.8],[W-.25,2.3,1.7,1.0],[.45,1.9,2.9,.6],[.85,2.3,1.2,.7]].map(([x,y,z,k])=>{const l=new T.PointLight(0xffa850,0,2.6,1.6);l.position.set(x,y,z);l.userData.k=k;S.add(l);return l});
 // noms
-const tags=[['3 commodes · 210 cm',X0+1.55,.62,.52],['Projecteur',cx,1.17,.35],['Image 200 × 112 cm',cx,2.3,.02],['Télé Samsung 65 pouces · 144 × 88 cm',cx,2.12,.05],['Lit coffre',bx+.7,.8,bz+.9],['Rideau · tout le mur 336 cm',.52,1.85,1.25],['Sacs et parfums',.36,2.0,2.93],['Radiateur',.36,.55,2.93],['Porte',.71,1.7,.03],['Fenêtre + rideaux',1.2,1.6,L-.1],['336 cm',W,0.03,L/2],['332 cm',W/2,.03,L]]
+const tags=[['3 commodes · 210 cm',X0+1.55,.62,.52],['Projecteur',cx,1.17,.35],['Image 200 × 112 cm',cx,2.3,.02],['Télé Samsung 65 pouces · 144 × 83 cm',cx,2.12,.05],['Lit coffre',bx+.7,.8,bz+.9],['Rideau · tout le mur 336 cm',.52,1.85,1.25],['Sacs et parfums',.36,2.0,2.93],['Radiateur',.36,.55,2.93],['Porte',.71,1.7,.03],['Fenêtre + rideaux',1.2,1.6,L-.1],['336 cm',W,0.03,L/2],['332 cm',W/2,.03,L]]
 .map(([t,...p])=>{const d=document.createElement('div');d.className='l';d.textContent=t;document.body.appendChild(d);return{d,p:new T.Vector3(...p)}});
 let names=false,view=0,az,el,yaw=0,pit=-.08,zm=1,night=false,coul=0,tg=new T.Vector3();
 const bar=document.getElementById('bar');
@@ -583,7 +583,7 @@ function tailleE(){scr.scale.set(.958*KX*SE,.958*KY*SE,1)}
 function mettreTele(v,dire){tele=v;try{localStorage.setItem('tele',v?'1':'0')}catch(e){}SE=v?.688:1;tailleE();
  tv.visible=v;murImg.visible=!v;zone.visible=!v;for(const o of projo)o.visible=!v;faisceau.visible=objectif.visible=film&&!v;
  if(v)scr.position.set(cx,TVY+.006,TVZ+.028);else scr.position.set(2.245,1.875,.006);scr.material.color.setScalar(1);
- if(dire)info(v?'Télé Samsung 65 pouces : 144 cm de large, 88 cm de haut avec les pieds. Touchez-la pour remettre le projecteur.':'Projecteur : image de 200 × 112 cm. Touchez l’image pour mettre la télé.');draw()}
+ if(dire)info(v?'Télé Samsung 65 pouces fixée au mur : 144 × 83 cm. Touchez-la pour remettre le projecteur.':'Projecteur : image de 200 × 112 cm. Touchez l’image pour mettre la télé.');draw()}
 const ray=new T.Raycaster();let dx0=0,dy0=0;
 function toucher(x,y){ray.setFromCamera({x:x/cv.clientWidth*2-1,y:1-y/cv.clientHeight*2},cam);
  if(rp==2&&view!=2&&view!=4){let k=null,m=28;for(const t of tirs){if(!t.o.visible)continue;const q=t.o.getWorldPosition(new T.Vector3()).project(cam),d=Math.hypot((q.x+1)/2*cv.clientWidth-x,(1-q.y)/2*cv.clientHeight-y);if(d<m){m=d;k=t}}if(k){tirer(k);return}}
