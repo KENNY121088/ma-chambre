@@ -31,6 +31,7 @@ button.on{background:#2f4a3c;color:#fff}
 <div id="bar"><div class="r"><button data-v="0" class="on">Ensemble</button><button data-v="1">Dessus</button><button data-v="2">Lit</button><button data-v="3">Dressing</button><button data-v="4">Mur</button><button id="bp">💶 Prix</button></div>
 <div class="r" id="dr" hidden><button data-c="-1">Tout</button><button data-c="0">Sacs</button><button data-c="1">Commode</button><button data-c="2">Penderie 1</button><button data-c="3">Penderie 2</button></div>
 <div class="r"><button id="nb">🌙 Soir</button><button id="fb">▶ Film</button><button id="st" hidden>⏹ Stop</button><button id="vb">Ma vidéo</button><button id="ob">Réglages</button><button id="zm">−</button><button id="zp">+</button></div>
+<div class="r"><button id="lt">Lit : Zayron</button><button id="rg">📦 Ranger</button><button id="cf">Ouvrir le coffre</button></div>
 <div class="r"><button onclick="window.open('https://claude.ai/new','_blank')">💬 Demander à Claude</button></div>
 <div id="pl" hidden><button id="cb">Rideau : blanc cassé</button><button id="mb">Cache radiateur : rosaces</button><button id="vo">Fermer les volets</button><button id="rb">Rideau : voir les étagères</button><button id="tb">Tête de lit : coussins</button><button id="tp">Tapis : carrés écrus, 261 × 249 cm</button><button id="lb">Noms</button></div></div>
 <input id="vf" type="file" accept="video/*" hidden>
@@ -108,7 +109,7 @@ const taillesTapis=[[bx-.15,W,bz-.15,L],[1.2,W,.9,L],[.68,W-.03,.55,bz+1.7],[0,W
 function poserTapis(){const[g,d,n,so]=taillesTapis[taille];carpette.scale.set(d-g,1,so-n);carpette.position.set((g+d)/2,.009,(n+so)/2);tapisTex[1].repeat.set((d-g)/2.6,(so-n)/2.5);return Math.round((d-g)*100)+' × '+Math.round((so-n)*100)+' cm'}
 poserTapis();
 let tapis=0;const nomsTapis=['carrés écrus','chiné'];
-box(B,bx,0,bz,1.4,.04,2.0,M('#4a4038'));box(B,bx,.04,bz,1.4,.36,2.0,M('#d6c7ae'));box(B,bx-.003,.3,bz-.003,1.406,.008,2.006,M('#b09f83'),false);
+const cadreV=[box(B,bx,0,bz,1.4,.04,2.0,M('#4a4038')),box(B,bx,.04,bz,1.4,.36,2.0,M('#d6c7ae')),box(B,bx-.003,.3,bz-.003,1.406,.008,2.006,M('#b09f83'),false)];
 box(B,bx+.02,.4,bz+.02,1.36,.2,1.96,M('#f4f1ea'));{const x0=bx-.03,W=1.46,z0=bz-.03,LL=1.4,top=.652,bas=.45;
 box(B,x0,bas,z0,W,top-bas,1.54,M('#dcd6cc'));
 const fil=M('#fffdf8');
@@ -441,10 +442,51 @@ const bois=M('#8a6642'),cuir=M('#6b4326');
 {const g=tetes[2];[[0,.62],[.47,.78],[.94,.62]].forEach(([u,h])=>{const f=new T.Shape(),w=.43;f.moveTo(0,0);f.lineTo(0,h-w/2);f.absarc(w/2,h-w/2,w/2,Math.PI,0,true);f.lineTo(w,0);f.lineTo(0,0);
  const o=new T.Mesh(new T.ExtrudeGeometry(f,{depth:.04,bevelThickness:.035,bevelSize:.025,bevelSegments:6,curveSegments:32}),M('#d9c3a5'));o.position.set(bx+.02+u,.6,L-.095);o.castShadow=true;g.add(o)})}
 let tete=0;const nomsTete=['coussins','boudins','arches'];
-function choisir(k){tete=k;tetes.forEach((g,i)=>g.visible=i==k);$('tb').textContent='Tête de lit : '+nomsTete[k];draw()}
+function choisir(k){tete=k;tetes.forEach((g,i)=>g.visible=false);$('tb').textContent='Tête de lit : '+nomsTete[k];draw()}
 $('tb').onclick=()=>choisir((tete+1)%3);
+// ---- les 2 lits coffre 140 x 190 (Zayron et Dali) ----
+const literie=new T.Group(),pivot=new T.Group(),lits=[new T.Group(),new T.Group()],affaires=new T.Group();
+for(const o of[...B.children]){if(o===carpette||tetes.includes(o)||o.userData.a||!o.isMesh)continue;if(cadreV.includes(o)){o.visible=false;continue}if(typeof leds!='undefined'&&leds.includes(o))continue;literie.add(o)}
+$('tb').hidden=true;
+tetes.forEach(g=>g.visible=false);B.add(pivot);pivot.add(literie);B.add(affaires);lits.forEach(g=>B.add(g));
+const defs=[{nom:'Zayron',larg:1.50,pied:.12,haut:.40,fond:.15,col:'#b5613a',dx:-.05,tete:.06,info:'Zayron : 150 × 200 cm dehors, matelas 140 × 190, coffre de 25 cm de haut.'},
+ {nom:'Dali',larg:1.46,pied:.09,haut:.40,fond:.25,col:'#d9cebd',dx:-.03,tete:.10,info:'Dali : matelas 140 × 190, tête de lit de 120 cm, coffre de 15 cm de haut (taille dehors non donnée par le vendeur).'}];
+const sommiers=[];
+defs.forEach((d,k)=>{const g=lits[k],x0=W-.03-d.larg,z0=L-2.0,z1=L-d.tete,m=M(d.col),dedans=M('#efe9dd'),noir=M('#1d1d1f');
+ // caisse : 4 parois et le fond
+ box(g,x0,d.pied,z0,d.larg,d.haut-d.pied,.05,m);box(g,x0,d.pied,z1-.05,d.larg,d.haut-d.pied,.05,m);box(g,x0,d.pied,z0,.05,d.haut-d.pied,z1-z0,m);box(g,x0+d.larg-.05,d.pied,z0,.05,d.haut-d.pied,z1-z0,m);
+ box(g,x0+.05,d.fond-.02,z0+.05,d.larg-.1,.02,z1-z0-.1,dedans);
+ if(k==0){for(const[x,z]of[[x0+.07,z0+.07],[x0+d.larg-.07,z0+.07],[x0+.07,L-.07],[x0+d.larg-.07,L-.07]]){const p=new T.Mesh(new T.CylinderGeometry(.022,.012,d.pied,12),noir);p.position.set(x,d.pied/2,z);g.add(p)}
+  box(g,x0,d.pied,L-.06,d.larg,1.0-d.pied,.06,m);
+  for(const u of[.375,1.125]){const c=moelleux(.72,.6,.2,d.col,true);B.remove(c);g.add(c);c.position.set(x0+u,.8,L-.17);c.rotation.x=.16}}
+ else{const ch=M('#cfd2d6');for(const[x,z]of[[x0+.08,z0+.06],[x0+d.larg/2-.05,z0+.06],[x0+d.larg/2+.05,z0+.06],[x0+d.larg-.08,z0+.06],[x0+.08,L-.14],[x0+d.larg-.08,L-.14]]){const p=new T.Mesh(new T.CylinderGeometry(.018,.022,d.pied,12),ch);p.position.set(x,d.pied/2,z);g.add(p)}
+  box(g,x0+d.larg/2-.003,d.pied,z0-.002,.006,d.haut-d.pied,.004,M('#b3a892'),false);
+  const w=d.larg/5;for(let i=0;i<5;i++){const f=new T.Shape(),h=1.11-(i%4==0?.02:0);f.moveTo(0,0);f.lineTo(0,h-w/2);f.absarc(w/2,h-w/2,w/2-.004,Math.PI,0,true);f.lineTo(w-.008,0);f.lineTo(0,0);
+   const o=new T.Mesh(new T.ExtrudeGeometry(f,{depth:.04,bevelThickness:.03,bevelSize:.012,bevelSegments:5,curveSegments:24}),m);o.position.set(x0+i*w+.004,d.pied,L-.085);o.castShadow=true;g.add(o)}}
+ const so=box(pivot,x0+.05,-.035,-(1.9+.02),d.larg-.1,.035,1.9+.02,M('#6b5a48'));so.visible=false;sommiers.push(so)});
+// les affaires a ranger : piles de vetements, boites plates, plaid
+const objets=[];{const mk=(w,h,p,col,rond)=>{let o;if(rond){o=moelleux(w,h,p,col,false);B.remove(o)}else{o=new T.Mesh(new T.BoxGeometry(w,h,p),M(col));o.castShadow=true}affaires.add(o);return o};
+ const liste=[[.5,.12,.36,'#e9e2d3',0],[.5,.12,.36,'#d8cfbd',0],[.36,.1,.26,'#7d9180',0],[.34,.045,.26,'#b5644c',1],[.34,.045,.26,'#f1ede4',1],[.34,.045,.26,'#3f5166',1],[.34,.045,.26,'#c98763',1],[.34,.045,.26,'#8a9c86',1],[.34,.045,.26,'#e6d9c4',1],[.6,.1,.4,'#cdbfa6',1],[.3,.1,.19,'#2c2d31',0],[.3,.1,.19,'#f4f1ea',0]];
+ const sol=[[1.25,2.35,0],[1.25,2.35,.12],[1.32,2.82,0],[.9,2.4,0],[.9,2.4,.045],[.9,2.4,.09],[.92,2.78,0],[.92,2.78,.045],[.92,2.78,.09],[1.3,1.85,0],[.85,1.95,0],[.85,1.95,.1]];
+ const dans=[[.33,-1.6],[.33,-1.15],[.3,-.72],[.85,-1.62],[.85,-1.3],[.85,-.98],[1.18,-1.62],[1.18,-1.3],[1.18,-.98],[.78,-.48],[.3,-.36],[1.28,-.5]];
+ liste.forEach(([w,h,p,col,r],i)=>{const o=mk(w,h,p,col,r);objets.push({o,h,sol:sol[i],dans:dans[i],t:0})})}
+let lit=0,ouvert2=0,butO=0,range=false,animLit=0;try{lit=+localStorage.getItem('lit')||0;range=localStorage.getItem('range')=='1'}catch(e){}
+function placerLit(){const d=defs[lit],x0=W-.03-d.larg;lits.forEach((g,i)=>g.visible=i==lit);sommiers.forEach((o,i)=>o.visible=i==lit);
+ pivot.position.set(0,d.haut,L-d.tete-.02);pivot.rotation.x=ouvert2*.62;
+ const sx=1.03,sz=.95,cxo=bx+.7,za=L-.04;literie.scale.set(sx,1,sz);literie.position.set(cxo*(1-sx)+d.dx,-d.haut,za*(1-sz)+(.02-d.tete)-(L-d.tete-.02));
+ for(const q of objets){const e=q.t<.5?2*q.t*q.t:1-2*(1-q.t)*(1-q.t),[a,b,c]=q.sol,ax=x0+q.dans[0]*d.larg/1.5,az2=L+q.dans[1],ay=d.fond+q.h/2,sy=.014+c+q.h/2;
+  q.o.position.set(a+(ax-a)*e,sy+(ay-sy)*e+Math.sin(Math.PI*e)*.75,b+(az2-b)*e);q.o.rotation.y=(1-e)*((q.sol[0]*7)%1-.5)*.5}
+ $('lt').textContent='Lit : '+d.nom;$('rg').textContent=range?'📦 Ressortir':'📦 Ranger';$('cf').textContent=butO?'Fermer le coffre':'Ouvrir le coffre'}
+function animerLit(){if(animLit)return;let av=performance.now();const pas=ms=>{const dt=Math.min(.06,Math.max(.001,(ms-av)/1000));av=ms;let bouge=false;const dO=butO-ouvert2;if(Math.abs(dO)>.004){ouvert2+=dO*(1-Math.exp(-dt*6));bouge=true}else ouvert2=butO;
+ objets.forEach((q,i)=>{const but=range?1:0;if(q.t==but)return;bouge=true;if(ouvert2<.9)return;const ok=range?(i==0||objets[i-1].t>.3):(i==objets.length-1||objets[i+1].t<.7);if(ok)q.t=Math.max(0,Math.min(1,q.t+(range?1:-1)*dt*1.9))});
+ if(!bouge&&fermeApres){fermeApres=false;butO=0;bouge=true}placerLit();draw();animLit=bouge?requestAnimationFrame(pas):0};animLit=requestAnimationFrame(pas)}
+let fermeApres=false;
+$('lt').onclick=()=>{lit=(lit+1)%2;try{localStorage.setItem('lit',lit)}catch(e){}placerLit();info(defs[lit].info);draw()};
+$('cf').onclick=()=>{butO=butO?0:1;fermeApres=false;if(!butO)objets.forEach(q=>q.t=range?1:0);if(butO&&view!=0)set(0);info(butO?'Le coffre est ouvert : le sommier se lève avec le matelas.':'');animerLit()};
+$('rg').onclick=()=>{range=!range;try{localStorage.setItem('range',range?'1':'0')}catch(e){}if(view!=0)set(0);butO=1;fermeApres=true;info(range?'Rangement : le coffre s’ouvre, les affaires vont dedans, puis il se referme.':'Le coffre s’ouvre et les affaires ressortent.');animerLit()};
+objets.forEach(q=>q.t=range?1:0);placerLit();
 function tapisSuivant(){if(tapis==0){if(taille>0)taille--;else tapis=1}else{if(taille<3)taille++;else tapis=0}solTapis.map=tapisTex[tapis];$('tp').textContent='Tapis : '+nomsTapis[tapis]+', '+poserTapis();draw()}
-$('tp').onclick=tapisSuivant;$('tp').textContent='Tapis : '+nomsTapis[0]+', '+poserTapis();tetes.forEach((g,i)=>g.visible=i==0);
+$('tp').onclick=tapisSuivant;$('tp').textContent='Tapis : '+nomsTapis[0]+', '+poserTapis();
 // comme dans un jeu : on touche les objets
 let video=null,vtex=null;const tex0=scr.material.map;
 const fixe=document.createElement('canvas');fixe.width=1024;fixe.height=574;fixe.getContext('2d').drawImage(c2,0,0);
@@ -521,7 +563,7 @@ addEventListener('resize',draw);set(0);
 <form class="aj" id="af"><input id="an" placeholder="Ajouter un article" maxlength="60"><input class="pp" id="ap" inputmode="decimal" placeholder="Prix €"><button>Ajouter</button></form><div id="tot"></div></div>
 <script>
 const depart=['Projecteur','Les 3 commodes','Lit coffre','Tête de lit (barre et coussins)','Oreillers et coussins','Linge de lit','Rideau du dressing et rail','Rideaux et voilage de la fenêtre','Cache radiateur','Étagères (dressing et niche)','Tablette en bois','Cadres','Miroir','Lampe murale','LED','Tapis','Plantes et roses','Bougies et vases','Peinture blanche du mur','Tringles et tiroirs du dressing'];
-const cm={d1:'3 × 70 large · 50 profond · 98 haut',d2:'140 × 200 (matelas à vérifier)',d3:'barre 150 · 2 coussins 70 × 45',d4:'2 oreillers 60 × 60 · 2 coussins 30 × 50',d5:'drap housse 140 × 200 · couette 220 × 240',d6:'2 rails de 200 (un recoupé à 136) · 6 pans 140 × 250',d7:'rail 180 · 2 rideaux et 1 voilage 140 × 250',d8:'84 large × 100 haut',d9:'Mélaminé blanc 18 mm : 3 planches 248 × 37 · 8 de 88 × 36 · 5 de 90 × 37 · 4 de 62 × 37 · 1 de 45 × 37 · 2 plinthes de 2,40 m',d10:'336 long × 13 profond, posée à 126 du sol',d11:'3 de 40 × 50 · 1 de 50 × 70 · 1 de 21 × 30',d12:'rond, 60 cm de large',d14:'ruban de 5 m',d15:'toute la chambre : 300 × 340',d17:'10 à 20 de haut',d18:'2,5 L (2 couches)',d19:'7 tringles de face 30 cm · plateau à bijoux : coulisses 30 cm et planche 59,4 × 30 (4 lots de 2) · commode 60 large × 37 profond'};
+const cm={d1:'3 × 70 large · 50 profond · 98 haut',d2:'matelas 140 × 190 · Zayron : 150 × 200 dehors',d3:'barre 150 · 2 coussins 70 × 45',d4:'2 oreillers 60 × 60 · 2 coussins 30 × 50',d5:'drap housse 140 × 200 · couette 220 × 240',d6:'2 rails de 200 (un recoupé à 136) · 6 pans 140 × 250',d7:'rail 180 · 2 rideaux et 1 voilage 140 × 250',d8:'84 large × 100 haut',d9:'Mélaminé blanc 18 mm : 3 planches 248 × 37 · 8 de 88 × 36 · 5 de 90 × 37 · 4 de 62 × 37 · 1 de 45 × 37 · 2 plinthes de 2,40 m',d10:'336 long × 13 profond, posée à 126 du sol',d11:'3 de 40 × 50 · 1 de 50 × 70 · 1 de 21 × 30',d12:'rond, 60 cm de large',d14:'ruban de 5 m',d15:'toute la chambre : 300 × 340',d17:'10 à 20 de haut',d18:'2,5 L (2 couches)',d19:'7 tringles de face 30 cm · plateau à bijoux : coulisses 30 cm et planche 59,4 × 30 (4 lots de 2) · commode 60 large × 37 profond'};
 let mesP={},db=null;const local='prix-chambre';
 const euros=v=>v.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
 function nombre(t){const v=parseFloat(String(t).replace(/[^0-9,.]/g,'').replace(',','.'));return isFinite(v)&&v>=0?Math.round(v*100)/100:null}
