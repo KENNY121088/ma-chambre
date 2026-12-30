@@ -518,13 +518,6 @@ objets.forEach(q=>q.t=range?1:0);placerLit();
 let choixC=0;try{choixC=+localStorage.getItem('coussins')||0}catch(e){}
 function coussins(k){choixC=k%3;cDeco.forEach((c,i)=>{c.material.map=motifsC[choixC][i%2];c.material.needsUpdate=true});$('kb').textContent='Coussins : '+motifsC[choixC][2];try{localStorage.setItem('coussins',choixC)}catch(e){}draw()}
 $('kb').onclick=()=>coussins(choixC+1);coussins(choixC);
-// bouquet de pompons orange dans un vase en verre, bas pour ne pas gener l'image du projecteur
-{const g=new T.Group();g.position.set(X0+.56,.98,.37);D.add(g);const verre=new T.Mesh(new T.CylinderGeometry(.042,.042,.12,24,1,true),new T.MeshLambertMaterial({color:'#dfeef2',transparent:true,opacity:.38,side:T.DoubleSide,depthWrite:false}));verre.position.y=.06;g.add(verre);
- const fd=new T.Mesh(new T.CylinderGeometry(.042,.042,.008,24),new T.MeshLambertMaterial({color:'#cfe2e8',transparent:true,opacity:.6}));fd.position.y=.004;g.add(fd);
- const tige=M('#7f9a78'),pom=new T.MeshLambertMaterial({color:'#d9641c',flatShading:true}),coeur=M('#9a3d12');
- [[0,.235,0],[.048,.205,.012],[-.046,.208,.018],[.012,.2,-.05],[-.02,.198,.052],[.05,.17,-.04],[-.055,.172,-.03]].forEach(([x,y,z],i)=>{
-  const a=new T.Vector3(x*.25,.01,z*.25),b=new T.Vector3(x,y,z),m=new T.Mesh(new T.CylinderGeometry(.0025,.0025,a.distanceTo(b),5),tige);m.position.copy(a).add(b).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.clone().sub(a).normalize());g.add(m);
-  const p=new T.Mesh(new T.IcosahedronGeometry(.036,1),pom);p.position.set(x,y,z);p.rotation.set(i,i*2,i*3);p.castShadow=true;g.add(p);const c=new T.Mesh(new T.IcosahedronGeometry(.03,2),coeur);c.position.copy(p.position);g.add(c)})}
 function tapisSuivant(){if(tapis==0){if(taille>0)taille--;else tapis=1}else{if(taille<3)taille++;else tapis=0}solTapis.map=tapisTex[tapis];$('tp').textContent='Tapis : '+nomsTapis[tapis]+', '+poserTapis();draw()}
 $('tp').onclick=tapisSuivant;$('tp').textContent='Tapis : '+nomsTapis[0]+', '+poserTapis();
 // comme dans un jeu : on touche les objets
