@@ -39,7 +39,7 @@ button.on{background:#2f4a3c;color:#fff}
 #tot{font-size:17px;font-weight:700;margin-top:8px;text-align:right}
 #rep{overflow:auto;flex:1;min-height:60px;font-size:14px;white-space:pre-wrap;margin:6px 0}
 </style></head><body>
-<canvas id="c"></canvas><div id="info" hidden></div><div id="n">Glissez pour tourner. Touchez le rideau pour l’ouvrir, puis un point lumineux pour sortir une tringle. Vous pouvez aussi toucher le projecteur, la fenêtre ou le tapis. Sur le lit : touchez le dessus pour ouvrir le coffre, la tête de lit pour changer de lit, les coussins pour changer de coussins, un tas d’affaires pour le ranger. Dimensions en partie estimées.</div>
+<canvas id="c"></canvas><div id="info" hidden></div><div id="n">Glissez pour tourner. Touchez le rideau pour l’ouvrir, puis un point lumineux pour sortir une tringle. Touchez l’image du projecteur sur le mur pour mettre une télé de 65 pouces à la place. Vous pouvez aussi toucher le projecteur, la fenêtre ou le tapis. Sur le lit : touchez le dessus pour ouvrir le coffre, la tête de lit pour changer de lit, les coussins pour changer de coussins, un tas d’affaires pour le ranger. Dimensions en partie estimées.</div>
 <div id="bar"><div class="r" id="vues"><button id="mn">☰ Menu</button><button data-v="0" class="on">Ensemble</button><button data-v="1">Dessus</button><button data-v="2">Lit</button><button data-v="3">Dressing</button><button data-v="4">Mur</button><button id="bp">💶 Prix</button></div>
 <div class="r" id="dr" hidden><button data-c="-1">Tout</button><button data-c="0">Sacs</button><button data-c="1">Commode</button><button data-c="2">Penderie 1</button><button data-c="3">Penderie 2</button></div>
 <div id="plus"><b class="t">Ambiance et film</b><div class="r"><button id="nb">🌙 Soir</button><button id="fb">▶ Film</button><button id="st" hidden>⏹ Stop</button><button id="vb">Ma vidéo</button><button id="ob">Réglages</button><button id="zm">−</button><button id="zp">+</button></div>
@@ -98,13 +98,21 @@ const D=new T.Group();S.add(D);const X0=W-2.1;
 for(let i=0;i<3;i++){const x=X0+i*.7;box(D,x+.003,0,.01,.694,.96,.48,white);box(D,x,.96,0,.7,.02,.5,white);
  for(let k=0;k<4;k++){box(D,x+.02,.07+k*.222,.49,.66,.208,.012,M('#fbfaf7'));box(D,x+.02,.265+k*.222,.503,.66,.012,.002,M('#c9c7c0'),false)}}
 // projecteur
-const cx=X0+1.05;box(D,cx-.26,.98,.17,.52,.12,.28,M('#3a3c40'));const zone=new T.Mesh(new T.BoxGeometry(.7,.36,.46),new T.MeshBasicMaterial({visible:false}));zone.position.set(cx,1.09,.31);zone.userData.a='film';D.add(zone);box(D,cx-.18,1.101,.2,.36,.004,.09,M('#2a2d33'),false);
+const cx=X0+1.05;var tele=localStorage.getItem('tele')=='1',SE=1,KX=1,KY=1;const nProj=D.children.length;box(D,cx-.26,.98,.17,.52,.12,.28,M('#3a3c40'));const zone=new T.Mesh(new T.BoxGeometry(.7,.36,.46),new T.MeshBasicMaterial({visible:false}));zone.position.set(cx,1.09,.31);zone.userData.a='film';D.add(zone);box(D,cx-.18,1.101,.2,.36,.004,.09,M('#2a2d33'),false);const projo=D.children.slice(nProj);
 // image projetee
 const c2=document.createElement('canvas');c2.width=1024;c2.height=574;const g=c2.getContext('2d');
 let gr=g.createLinearGradient(0,0,0,574);gr.addColorStop(0,'#27346b');gr.addColorStop(.6,'#e8825a');gr.addColorStop(1,'#ffd28a');g.fillStyle=gr;g.fillRect(0,0,1024,574);
 g.fillStyle='#ffe9b0';g.beginPath();g.arc(700,340,70,0,7);g.fill();
 for(const[col,b,a]of[['#4b3566',420,70],['#22213f',490,55]]){g.fillStyle=col;g.beginPath();g.moveTo(0,574);for(let x=0;x<=1024;x+=64)g.lineTo(x,b+Math.sin(x/130+b)*a);g.lineTo(1024,574);g.fill()}
-const scr=new T.Mesh(new T.PlaneGeometry(2.16,1.21),new T.MeshBasicMaterial({map:new T.CanvasTexture(c2)}));scr.position.set(2.245,1.875,.006);scr.scale.set(.958,.958,1);N.add(scr);scr.visible=false;scr.userData.a='film';
+const scr=new T.Mesh(new T.PlaneGeometry(2.16,1.21),new T.MeshBasicMaterial({map:new T.CanvasTexture(c2)}));scr.position.set(2.245,1.875,.006);scr.scale.set(.958,.958,1);N.add(scr);scr.visible=false;scr.userData.a='tele';
+// endroit du mur ou arrive l'image : on le touche pour mettre une tele a la place
+const murImg=new T.Mesh(new T.PlaneGeometry(2.07,1.16),new T.MeshBasicMaterial({visible:false}));murImg.position.set(2.245,1.875,.004);murImg.userData.a='tele';N.add(murImg);
+// tele Samsung 65 pouces accrochee au mur : 145 x 83 cm, 3 cm d'epaisseur
+const TVY=1.62,tv=new T.Group();tv.userData.a='tele';tv.position.set(cx,TVY,0);
+{const c=new T.Mesh(new T.BoxGeometry(1.45,.83,.03),M('#15171a'));c.position.z=.015;tv.add(c);
+ const d=new T.Mesh(new T.PlaneGeometry(1.43,.805),new T.MeshStandardMaterial({color:'#05070a',roughness:.18,metalness:.5}));d.position.set(0,.004,.0305);tv.add(d);
+ const b=new T.Mesh(new T.BoxGeometry(.09,.012,.006),M('#3a3d42'));b.position.set(0,-.409,.032);tv.add(b)}
+N.add(tv);tv.visible=false;
 // lit
 const B=new T.Group();S.add(B);const bx=W-1.43,bz=L-2.02;
 const toile=peindre=>{const k=document.createElement('canvas');k.width=k.height=1024;let g=7;peindre(k.getContext('2d'),()=>(g=(g*48271)%2147483647)/2147483647);return new T.CanvasTexture(k)};
@@ -397,7 +405,7 @@ for(const y of[1.02,1.44,1.8,2.16])led(C,.34,y,L-.86,.012,.01,.84);
 led(A,.37,2.47,0,.012,.012,L);
 const pts=[[W-.5,1.1,.12,1.2],[1.7,.12,2.3,.8],[W-.25,2.3,1.7,1.0],[.45,1.9,2.9,.6],[.85,2.3,1.2,.7]].map(([x,y,z,k])=>{const l=new T.PointLight(0xffa850,0,2.6,1.6);l.position.set(x,y,z);l.userData.k=k;S.add(l);return l});
 // noms
-const tags=[['3 commodes · 210 cm',X0+1.55,.62,.52],['Projecteur',cx,1.17,.35],['Image 200 × 112 cm',cx,2.3,.02],['Lit coffre',bx+.7,.8,bz+.9],['Rideau · tout le mur 336 cm',.52,1.85,1.25],['Sacs et parfums',.36,2.0,2.93],['Radiateur',.36,.55,2.93],['Porte',.71,1.7,.03],['Fenêtre + rideaux',1.2,1.6,L-.1],['336 cm',W,0.03,L/2],['332 cm',W/2,.03,L]]
+const tags=[['3 commodes · 210 cm',X0+1.55,.62,.52],['Projecteur',cx,1.17,.35],['Image 200 × 112 cm',cx,2.3,.02],['Télé Samsung 65 pouces · 145 × 83 cm',cx,2.12,.05],['Lit coffre',bx+.7,.8,bz+.9],['Rideau · tout le mur 336 cm',.52,1.85,1.25],['Sacs et parfums',.36,2.0,2.93],['Radiateur',.36,.55,2.93],['Porte',.71,1.7,.03],['Fenêtre + rideaux',1.2,1.6,L-.1],['336 cm',W,0.03,L/2],['332 cm',W/2,.03,L]]
 .map(([t,...p])=>{const d=document.createElement('div');d.className='l';d.textContent=t;document.body.appendChild(d);return{d,p:new T.Vector3(...p)}});
 let names=false,view=0,az,el,yaw=0,pit=-.08,zm=1,night=false,coul=0,tg=new T.Vector3();
 const bar=document.getElementById('bar');
@@ -427,7 +435,7 @@ function draw(){const w=innerWidth,h=innerHeight-(bar.offsetHeight?bar.offsetHei
  B.visible=view!=3;rid2.visible=rp==2&&view!=3;const ouvert=tirs.some(t=>t.but);for(const o of points){o.visible=rp==2&&(!ouvert||tirs.some(t=>t.but&&t.o==o));o.scale.setScalar(view==3?.11:.19)}A.visible=C.visible=view!=4;
  R.render(S,cam);
  for(const t of tags){const q=t.p.clone().project(cam),x=t.d.textContent;
-  const off=!names||film||q.z>1||view==2||view==4||(!So.visible&&x.startsWith('Fen'))||(view==3&&(x=='Lit coffre'||x=='336 cm'||x=='332 cm'||x.startsWith('Fen')));
+  const off=!names||film||(tele?(x=='Projecteur'||x.startsWith('Image')):x.startsWith('Télé'))||q.z>1||view==2||view==4||(!So.visible&&x.startsWith('Fen'))||(view==3&&(x=='Lit coffre'||x=='336 cm'||x=='332 cm'||x.startsWith('Fen')));
   t.d.style.display=off?'none':'';t.d.style.left=(q.x+1)/2*w+'px';t.d.style.top=(1-q.y)/2*h+'px'}}
 const $=i=>document.getElementById(i);
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>set(+b.dataset.v));
@@ -561,22 +569,27 @@ const poussiere=new T.Points(ggeo,new T.PointsMaterial({color:'#dfe8ff',size:.00
 poussiere.raycast=()=>{};poussiere.frustumCulled=false;faisceau.add(poussiere);
 function eclat(t){const k=.82+.1*Math.sin(t*23)*Math.sin(t*7.3)+.08*Math.sin(t*57)*Math.sin(t*3.1);
  faisceau.material.opacity=.05+.1*(k-.82);lueur.intensity=.9*k;
- scr.material.color.setScalar(Math.min(1,.12+k));scr.position.set(2.245+Math.sin(t*31)*.0015,1.875+Math.sin(t*43)*.0015,.006);
+ if(tele){scr.material.color.setScalar(1);scr.position.set(cx,TVY+.004,.032)}else{scr.material.color.setScalar(Math.min(1,.12+k));scr.position.set(2.245+Math.sin(t*31)*.0015,1.875+Math.sin(t*43)*.0015,.006)}
  grains.forEach(([u0,sx,sy,f],i)=>{const u=(u0+t*.025*(1+(i%3)*.4))%1,dx=sx+Math.sin(t*.7+f)*.06,dy=sy+Math.cos(t*.9+f)*.08;
   gpos[i*3]=(cx+dx*.16)*(1-u)+(2.245+dx*1.035)*u;gpos[i*3+1]=1.108*(1-u)+(1.875+dy*.58)*u;gpos[i*3+2]=(.24+dy*.04)*(1-u)+.012*u});
  ggeo.attributes.position.needsUpdate=true}
 let pause=false,tp=0,anim=0;
 function boucle(ms){if(!film||pause)return;if(ms-dernier>40){dernier=ms;if(!video)scene((ms-t0)/1000);eclat((ms-t0)/1000);R.render(S,cam)}anim=requestAnimationFrame(boucle)}
 function jouer(){film=!film;pause=false;cancelAnimationFrame(anim);$('fb').textContent=film?'⏸ Pause':'▶ Film';$('st').hidden=!film;
- faisceau.visible=objectif.visible=scr.visible=film;
+ scr.visible=film;faisceau.visible=objectif.visible=film&&!tele;
  if(film){if(!night){soirAuto=true;$('nb').click()}t0=performance.now();if(video){scr.material.map=vtex;video.currentTime=0;video.muted=false;video.play().catch(()=>{video.muted=true;video.play()})}else scene(0);eclat(0);requestAnimationFrame(boucle)}
  else{lueur.intensity=0;if(video){video.pause();scr.material.map=tex0}g.drawImage(fixe,0,0);scr.material.map.needsUpdate=true;if(soirAuto&&night)$('nb').click();soirAuto=false}draw()}
+function tailleE(){scr.scale.set(.958*KX*SE,.958*KY*SE,1)}
+function mettreTele(v,dire){tele=v;try{localStorage.setItem('tele',v?'1':'0')}catch(e){}SE=v?.691:1;tailleE();
+ tv.visible=v;murImg.visible=!v;zone.visible=!v;for(const o of projo)o.visible=!v;faisceau.visible=objectif.visible=film&&!v;
+ if(v)scr.position.set(cx,TVY+.004,.032);else scr.position.set(2.245,1.875,.006);scr.material.color.setScalar(1);
+ if(dire)info(v?'Télé Samsung 65 pouces : 145 × 83 cm. Touchez-la pour remettre le projecteur.':'Projecteur : image de 200 × 112 cm. Touchez l’image pour mettre la télé.');draw()}
 const ray=new T.Raycaster();let dx0=0,dy0=0;
 function toucher(x,y){ray.setFromCamera({x:x/cv.clientWidth*2-1,y:1-y/cv.clientHeight*2},cam);
  if(rp==2&&view!=2&&view!=4){let k=null,m=28;for(const t of tirs){if(!t.o.visible)continue;const q=t.o.getWorldPosition(new T.Vector3()).project(cam),d=Math.hypot((q.x+1)/2*cv.clientWidth-x,(1-q.y)/2*cv.clientHeight-y);if(d<m){m=d;k=t}}if(k){tirer(k);return}}
  for(const h of ray.intersectObjects(S.children,true)){let o=h.object,a=null,vu=true,rd=false;
   var tr=null,co=null;for(;o;o=o.parent){tr=tr||o.userData.tir;if(co==null&&o.userData.col!=null)co=o.userData.col;if(!o.visible)vu=false;a=a||o.userData.a;if(o==rid||o==rid2)rd=true}
-  if(!vu)continue;if(tr&&tr.direct)tirer(tr);else if(tr||co!=null){}else if(rd)rideau();else if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='coussin'){coussins(choixC+1);info('Coussins : '+motifsC[choixC][2]+'. Touchez-les encore pour changer.')}else if(a=='changelit')$('lt').click();else if(a=='coffre')coffreLit();else if(a=='bazar0'||a=='bazar1')bazar(+a[5]);else if(a=='tapis')tapisSuivant();else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();return}}
+  if(!vu)continue;if(tr&&tr.direct)tirer(tr);else if(tr||co!=null){}else if(rd)rideau();else if(a=='tele')mettreTele(!tele,true);else if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='coussin'){coussins(choixC+1);info('Coussins : '+motifsC[choixC][2]+'. Touchez-les encore pour changer.')}else if(a=='changelit')$('lt').click();else if(a=='coffre')coffreLit();else if(a=='bazar0'||a=='bazar1')bazar(+a[5]);else if(a=='tapis')tapisSuivant();else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();return}}
 cv.addEventListener('pointerdown',e=>{dx0=e.clientX;dy0=e.clientY});
 cv.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-dx0,e.clientY-dy0)<6)toucher(e.clientX,e.clientY)});
 $('ob').onclick=()=>{$('pl').hidden=!$('pl').hidden};
@@ -590,13 +603,14 @@ function coffre(mode,f){try{const o=indexedDB.open('chambre',1);o.onupgradeneede
  o.onsuccess=()=>{try{f(o.result.transaction('v',mode).objectStore('v'))}catch(e){}}}catch(e){}}
 function charger(blob,lancer){if(film)jouer();if(video)URL.revokeObjectURL(video.src);
  const v=document.createElement('video');v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
- v.onloadedmetadata=()=>{const k=v.videoWidth/v.videoHeight/(2.16/1.21);scr.scale.set(.958*Math.min(1,k),.958*Math.min(1,1/k),1);vtex=new T.VideoTexture(v);video=v;if(lancer)jouer()};v.src=URL.createObjectURL(blob);v.load()}
+ v.onloadedmetadata=()=>{const k=v.videoWidth/v.videoHeight/(2.16/1.21);KX=Math.min(1,k);KY=Math.min(1,1/k);tailleE();vtex=new T.VideoTexture(v);video=v;if(lancer)jouer()};v.src=URL.createObjectURL(blob);v.load()}
 $('vb').onclick=()=>{set(2);$('vf').click()};
 $('vf').onchange=e=>{const f=e.target.files[0];if(!f)return;coffre('readwrite',m=>m.put(f,'film'));charger(f,true);e.target.value=''};
 function suspendre(){pause=!pause;cancelAnimationFrame(anim);$('fb').textContent=pause?'▶ Reprendre':'⏸ Pause';
  if(pause){tp=performance.now();if(video)video.pause()}else{t0+=performance.now()-tp;if(video)video.play().catch(()=>{});anim=requestAnimationFrame(boucle)}draw()}
 $('fb').onclick=()=>{if(film){suspendre();return}set(2);if(!video){$('vf').click();return}jouer()};
 $('st').onclick=()=>{if(film)jouer()};
+if(tele)mettreTele(true,false);
 coffre('readonly',m=>{const r=m.get('film');r.onsuccess=()=>{if(r.result&&!video)charger(r.result,false)}});
 addEventListener('resize',draw);set(0);
 </script>
