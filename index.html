@@ -18,7 +18,7 @@ button.on{background:#2f4a3c;color:#fff}
 #st[hidden]{display:none}
 @media(max-width:430px){button{font-size:12px;padding:8px}.r{gap:4px}}
 #plus{display:contents}.t,#mn,#zo{display:none}
-@media(min-width:701px){#bar{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4em;font-size:clamp(10.5px,.9vw,13px)}#bar .r:not([hidden]){display:contents}#bar>button,#bar .r button{font-size:1em;padding:.55em .8em}}
+@media(min-width:701px){#bar{flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:.4em;font-size:clamp(10.5px,.9vw,13px)}#bar .r:not([hidden]){display:contents}#bar>button,#bar .r button{font-size:1em;padding:.55em .8em}#bar.dress #lt,#bar.dress #rg,#bar.dress #cf{display:none}}
 @media(max-width:700px){
 #vues,#dr{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:4px 2px 6px;scrollbar-width:none}#vues::-webkit-scrollbar,#dr::-webkit-scrollbar{display:none}
 #vues button,#dr button{flex:none;font-size:13px;padding:10px 12px}
@@ -420,7 +420,7 @@ const tags=[['3 commodes · 210 cm',X0+1.55,.62,.52],['Projecteur',cx,1.17,.35],
 .map(([t,...p])=>{const d=document.createElement('div');d.className='l';d.textContent=t;document.body.appendChild(d);return{d,p:new T.Vector3(...p)}});
 let names=false,view=0,az,el,yaw=0,pit=-.08,zm=1,night=false,coul=0,tg=new T.Vector3();
 const bar=document.getElementById('bar');
-function set(v){view=v;zm=1;fait=null;cam.fov=v==1?22:40;
+function set(v){bar.classList.toggle('dress',v==3);view=v;zm=1;fait=null;cam.fov=v==1?22:40;
  if(v==0){az=.85;el=.55;tg.set(W/2,1,L/2)}
  if(v==1){az=0;el=1.5699;tg.set(W/2,0,L/2)}
  if(v==2){yaw=0;pit=-.1}
