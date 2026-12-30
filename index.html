@@ -156,7 +156,7 @@ const cDeco=[],motifsC=[[bouclette,null,'terracotta'],[sauge,null,'vert bouclett
 const bouclette2=bouclette.clone();bouclette2.wrapS=T.RepeatWrapping;bouclette2.repeat.x=-1;bouclette2.offset.x=1;bouclette2.needsUpdate=true;
 motifsC[0][1]=bouclette2;for(const m of motifsC.slice(1,3)){const t=m[0].clone();t.wrapS=T.RepeatWrapping;t.repeat.x=-1;t.offset.x=1;t.needsUpdate=true;m[1]=t}
 for(const x of[.1,.75]){const b=moelleux(.6,.4,.15,'#ffffff',true);b.position.set(bx+x+.275,.8,L-.28);b.rotation.x=.8;
- const c=moelleux(.5,.3,.14,'#ffffff',true);c.material.map=x<.5?bouclette:bouclette2;cDeco.push(c);c.position.set(bx+x+.28,.76,L-.5);c.rotation.x=.28}
+ const c=moelleux(.5,.3,.14,'#ffffff',true);c.material.map=x<.5?bouclette:bouclette2;c.userData.a='coussin';cDeco.push(c);c.position.set(bx+x+.28,.76,L-.5);c.rotation.x=.28}
 
 // dressing blanc de 37 cm, tringles de face coulissantes (cotes en metres ; d = distance depuis le mur de la fenetre)
 const A=new T.Group();S.add(A);const metal=M('#c9a96a'),bl=new T.MeshLambertMaterial({color:'#f6f5f1',emissive:'#2c2c2a'}),alu=M('#9a9ca1'),chrome=M('#d8dade');
@@ -400,7 +400,7 @@ const tags=[['3 commodes · 210 cm',X0+1.55,.62,.52],['Projecteur',cx,1.17,.35],
 .map(([t,...p])=>{const d=document.createElement('div');d.className='l';d.textContent=t;document.body.appendChild(d);return{d,p:new T.Vector3(...p)}});
 let names=false,view=0,az,el,yaw=0,pit=-.08,zm=1,night=false,coul=0,tg=new T.Vector3();
 const bar=document.getElementById('bar');
-function set(v){view=v;zm=1;cam.fov=v==1?22:40;
+function set(v){view=v;zm=1;fait=null;cam.fov=v==1?22:40;
  if(v==0){az=.85;el=.55;tg.set(W/2,1,L/2)}
  if(v==1){az=0;el=1.5699;tg.set(W/2,0,L/2)}
  if(v==2){yaw=0;pit=-.1}
@@ -575,7 +575,7 @@ function toucher(x,y){ray.setFromCamera({x:x/cv.clientWidth*2-1,y:1-y/cv.clientH
  if(rp==2&&view!=2&&view!=4){let k=null,m=28;for(const t of tirs){if(!t.o.visible)continue;const q=t.o.getWorldPosition(new T.Vector3()).project(cam),d=Math.hypot((q.x+1)/2*cv.clientWidth-x,(1-q.y)/2*cv.clientHeight-y);if(d<m){m=d;k=t}}if(k){tirer(k);return}}
  for(const h of ray.intersectObjects(S.children,true)){let o=h.object,a=null,vu=true,rd=false;
   var tr=null,co=null;for(;o;o=o.parent){tr=tr||o.userData.tir;if(co==null&&o.userData.col!=null)co=o.userData.col;if(!o.visible)vu=false;a=a||o.userData.a;if(o==rid||o==rid2)rd=true}
-  if(!vu)continue;if(tr&&tr.direct)tirer(tr);else if(tr||co!=null){}else if(rd)rideau();else if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='coffre')coffreLit();else if(a=='bazar0'||a=='bazar1')bazar(+a[5]);else if(a=='tapis')tapisSuivant();else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();return}}
+  if(!vu)continue;if(tr&&tr.direct)tirer(tr);else if(tr||co!=null){}else if(rd)rideau();else if(a=='film'){if(film)suspendre();else jouer()}else if(a=='tete')choisir((tete+1)%3);else if(a=='coussin'){coussins(choixC+1);info('Coussins : '+motifsC[choixC][2]+'. Touchez-les encore pour changer.')}else if(a=='coffre')coffreLit();else if(a=='bazar0'||a=='bazar1')bazar(+a[5]);else if(a=='tapis')tapisSuivant();else if(a=='volet'){volets(!ouvert);draw()}else if(a=='soir')$('nb').click();return}}
 cv.addEventListener('pointerdown',e=>{dx0=e.clientX;dy0=e.clientY});
 cv.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-dx0,e.clientY-dy0)<6)toucher(e.clientX,e.clientY)});
 $('ob').onclick=()=>{$('pl').hidden=!$('pl').hidden};
